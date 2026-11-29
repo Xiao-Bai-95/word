@@ -3288,7 +3288,7 @@ function showFeedback(kind,word,gain,skillText,fresh){
   if(fresh) html+='<div class="fb-unlock">📖 '+word.word+' 已加入词汇书</div>';
   $('feedbackCard').innerHTML=html;
   $('feedback').classList.remove('hidden');
-  setTimeout(()=>$('feedback').classList.add('hidden'),1450);
+  setTimeout(()=>$('feedback').classList.add('hidden'),850);
 }
 function flash(){ const f=$('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
 function shake(){ const s=$('stage'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); setTimeout(()=>s.classList.remove('shake'),420); }
@@ -3408,7 +3408,8 @@ function chooseAnswer(index){
   btnsDisable(); updateHUD();
   S.results.push({word:w.word,meaning:w.meaning,ok:correct,gain});
   saveRun();
-  setTimeout(advance,correct?1550:1750);
+  // 答对后快速进入下一题：反馈卡 850ms 隐藏，与进题节奏对齐，不再空等
+  setTimeout(advance, correct?900:1150);
 }
 function handleTimeout(){
   if(S.locked) return;
@@ -3427,7 +3428,7 @@ function handleTimeout(){
   updateHUD();
   S.results.push({word:w.word,meaning:w.meaning,ok:false,gain:0});
   saveRun();
-  setTimeout(advance,1750);
+  setTimeout(advance,1150);
 }
 function btnsDisable(){ $('options').querySelectorAll('.opt').forEach(b=>b.disabled=true); }
 function toggleHint(force){
