@@ -118,6 +118,14 @@ h1 small{display:block;font-size:.42em;color:#fff;-webkit-text-stroke:1.5px var(
 .check-row{display:flex;gap:18px;align-items:center;color:#c9c2ec;font-size:12px;font-weight:normal}
 .check-row label{display:flex;align-items:center;gap:6px;cursor:pointer}
 .check-row input{width:16px;height:16px;accent-color:var(--pink)}
+.freq-box{margin:2px auto 0;padding:12px 16px;border:2px dashed #5b4d9e;border-radius:14px;background:rgba(20,14,48,.55);max-width:560px}
+.freq-title{font-size:12px;color:#ffe14d;letter-spacing:2px;margin-bottom:9px;text-align:center}
+.freq-opts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.freq-opt{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:20px;border:2px solid #4a3d85;background:#1a1338;color:#cfc7f0;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.freq-opt input{width:15px;height:15px;accent-color:var(--yellow);margin:0}
+.freq-opt .cnt{color:#8f86c4;font-weight:normal;font-size:11px}
+.freq-opt.on{border-color:var(--yellow);background:#2c2150;color:#fff}
+.freq-note{text-align:center;font-size:11px;color:#a9a2d2;margin-top:8px}
 .tips{font-size:12px;color:#8f88b8;font-weight:normal;text-align:center;line-height:1.7}
 
 /* ============================================================
@@ -397,6 +405,11 @@ h1 small{display:block;font-size:.42em;color:#fff;-webkit-text-stroke:1.5px var(
       <div class="size-box">每组词数 <input id="groupSize" type="number" min="1" max="10" value="3"></div>
       <button class="comic-btn" id="startBtn">开 始 战 斗 ⚡</button>
       <button class="comic-btn alt small" id="startBookBtn">词汇书 / 自建词库</button>
+    </div>
+    <div class="freq-box">
+      <div class="freq-title">⚔ 选择战斗词频（可多选混合）</div>
+      <div class="freq-opts" id="freqOpts"></div>
+      <div class="freq-note" id="freqNote"></div>
     </div>
     <div class="check-row">
       <label><input type="checkbox" id="hintSwitch">显示中文提示（简单模式）</label>
@@ -1620,6 +1633,531 @@ simultaneous||同步的
 attach||缚， 系， 贴， 附加；使依恋， 使喜爱
 tolerant||容忍的；有耐力的`;
 
+/* 六级低频词表（List 16–22，据《新东方六级词汇·词根+联想记忆法 乱序版》整理） */
+const RAW_LOW = `toss||翻来覆去
+blossom||开花；发展， 长成 花
+hospitality||友好
+tow||拖引，牵引 拖引，牵引
+discrete||分离的， 不相关联的
+soluble||可溶的；可解决的
+foil||箔，金属薄片；陪衬，衬托 挫败， 使受挫折
+slippery||滑的；狡猾的
+stock||储备 常用的， 常备的 原料，库存品；股本，公债
+cavity||洞，穴，空腔
+loyal||忠诚的， 忠心的
+toxic||有毒的
+epidemic||流行病
+anonymous||匿名的
+coverage||报道
+tract||传单， 小册子；大片
+hatch||孵化
+management||管理；处理
+cling||粘住；依附
+panic||惊慌
+trademark||商标， 牌号；特征， 标记
+opponent||反对者
+indignation||愤怒，愤慨，义愤
+guarantee||保证
+tragic||悲惨的；悲剧的
+controversial||受到争议的
+trait||特点
+demonstrate||说明， 论证；表露
+abolish||废除，取消
+possess||占用， 拥有
+deduct||减去， 扣除
+cast||投掷，扔
+Easter||复活节
+intermittent||间歇的， 断断续续的
+specific||具体的
+oppose||反对
+extract||取出；提取 摘录
+commonwealth||联邦
+transaction||交易；处理
+cabinet||橱， 柜；内阁
+ornament||装饰物
+norm||标准，规范；平均数
+contribute||有助于，促成；捐赠
+reckon||认为，评价
+considerate||考虑周到的， 体贴的， 体谅的
+ceramic||陶器的 陶瓷器
+digest||消化， 领会 文摘
+transcend||超越
+extravagant||奢侈的；过度的
+reproach||n&责备， 批评
+transfer||搬， 转移；调动， 转学
+retention||保留， 保持
+snack||快餐，小吃
+transform||转变
+notation||记号， 标记法
+flap||拍打 拍打，拍动
+transient||短暂的， 转瞬即逝的；临时的， 暂住的
+specification||说明
+attempt||尝试， 试图， 努力
+memorize||熟记
+inhibit||阻止， 妨碍， 抑制
+carve||切， 把…切碎；雕刻， 刻
+empirical||经验主义的
+relay||接替，转播
+install||安装， 设置；使就职， 任命
+cereal||谷类，五谷，禾谷
+ignore||忽视
+catastrophe||大灾难， 灾祸
+float||漂浮
+transistor||晶体管， 晶体管收音机
+metallic||金属的
+transit||运输， 载运
+involve||使卷入， 牵涉；包含， 含有
+specialty||特产， 名产， 特色菜；专业， 专长
+brilliant||才华横溢的；极好的
+expend||花费， 消费；消耗
+prosecute||起诉， 告发 对…提起公诉，告发，检举；继续从事
+transition||过渡
+casualty||伤亡人数
+permeate||渗透
+inhabitant||居民， 住户
+pendulum||摆
+doom||厄运，毁灭 注定
+fixture||固定装置
+refund||退款 退还
+linger||逗留，徘徊
+converge||会合， 互相靠拢；聚集， 集中
+incentive||刺激
+associate||把…联系在一起；使联合，结合
+royalty||皇家，王族，皇族
+dentist||牙科医生
+pursue||追求
+literary||文学的
+overwhelm||压倒，战胜
+transmit||传播，传导
+disgust||n&厌恶， 憎恶
+force||强迫；用力推动，用力打开 军队， 兵力
+mock||嘲弄，挖苦
+aviation||飞行
+classic||名著 不朽的
+reliable||可靠的
+fling||扔，抛
+figure||数字
+anticipate||期望，预期
+genetic||基因的
+rupture||破裂 破裂，裂开；决裂，断绝
+reliance||依靠， 依赖
+literature||文学， 文学作品；文献， 图书资料
+gleam||微光 发微光
+salvation||拯救， 解救；解救措施
+redundant||失业的，被解雇的；过剩的
+portray||描述
+intensive||加强的；精耕细作的
+transplant||移植；移植，移种
+reconciliation||和解， 调和
+transport||运输 运输， 运输工具
+enforce||强迫，迫使
+coalition||结合体， 同盟；结合， 联合
+accuse||指控
+traverse||横越
+sergeant||中士， 警官
+rating||等级， 品级， 评定结果；收视率， 收听率
+treaty||条约， 协议， 协定
+compartment||车厢, 隔间
+blunder||犯大错 大错
+fuel||燃料，燃料剂 给…加燃料；刺激
+grain||谷物， 谷粒， 颗粒；少量， 微量
+authority||权威；当局
+regiment||团，军团；一大群
+liner||班船，定期班机
+tremendous||巨大的
+resent||对…不满，怨恨
+afflict||使苦恼， 折磨
+recession||衰退， 衰退期
+drag||拖，拉；迫使，硬拉
+annual||每年的，一年一次的 年报， 年鉴；一年生的植物
+given||规定的，特定的；假设的，已知的
+indulge||放纵
+electronic||电子的 电子学；电子设备
+trench||深沟；壕沟，战壕
+recruit||招聘
+trend||趋势
+trial||试， 试验；审判
+defy||违背，违抗
+tribe||部落；族
+fragile||脆弱的；体质弱的
+quest||寻找，追求
+tribute||献礼；贡物
+revolve||旋转
+continuity||连续， 持续
+cable||电缆
+attendant||服务人员
+trifle||玩忽；闲混
+fringe||穗，毛边；边缘
+transmission||传播，传染
+inherent||固有的
+contention||争论
+mute||弱音器
+spectacle||景象
+clearance||净空， 余隙；许可， 批准
+autonomy||自治， 自治权；人身自由， 自主权
+fraction||分数
+gross||粗俗的
+conflict||冲突
+vary||变化
+metropolitan||大都市的
+clarity||清晰，清楚
+instrument||仪器， 工具；乐器
+confusion||困惑， 糊涂；混淆
+ambiguous||模棱两可的；分歧的
+speculate||猜测，推测；投机
+trigger||引发，引起
+exploit||开发，开采
+donation||捐款， 捐赠物；捐赠， 赠送
+cynical||愤世嫉俗的， 怀疑的
+triple||三部分的，三方的；三倍的，三重的 增至三倍
+overlook||眺望；看漏
+grief||悲哀，悲痛，悲伤
+clockwise||顺时针方向转地 顺时针方向转的
+scrutiny||详细检查， 仔细观察
+breakthrough||突破性进展
+disaster||灾难， 灾祸， 天灾；彻底的失败
+deceive||行骗 欺骗，蒙蔽
+arrangement||整理， 排列；安排
+rehearsal||排练， 排演
+hatred||憎恶， 憎恨， 仇恨
+hinge||合页，折叶，铰链
+necessitate||成为必要， 需要
+triumph||成功 凯旋，胜利
+cite||引证；引用
+incidence||发生率
+debate||n&争论， 辩论
+trivial||琐碎的；平常的
+decrease||减少
+kidney||肾，腰子
+advocate||拥护 辩护律师
+disturbance||动乱；干扰
+formidable||可怕的；令人敬畏的，令人惊叹的
+multitude||大批，大群；大量
+atlas||地图集
+objective||目标，目的
+mechanical||机械的， 机械制造的， 机械学的， 力学的；呆板
+describe||形容， 描写；画出
+exemplify||举例证明
+minibus||小型公共汽车
+fulfill||实现
+existence||存在；生存
+tub||桶， 塑料杯， 纸杯；盆， 洗澡盆， 浴缸
+tuck||把边塞到下面；把…夹入，把…藏入 褶， 裥
+minority||少数，少数民族
+enclosure||围场，围栏；围绕
+tug||用力拖 猛拉，拖
+oak||栎树， 橡树；栎木， 橡木
+persist||持续，存留
+appeal||请求，呼吁,；上诉
+derive||获得
+brew||冲泡；酝酿，行将发生 酿造
+intrinsic||本质的，固有的
+significant||重要的
+obligation||义务，职责，责任
+access||取得，获取
+tuition||学费
+generalize||概括出
+appliance||用具， 器具， 器械
+disastrous||灾难性的；悲惨的
+consume||消灭， 毁灭 消费；吃完，喝光
+intense||激烈的，强烈的
+contract||缩小；订合同
+discharge||释放，排出；卸货 释放， 放电
+adolescent||青春期的；青少年的 青少年
+homogeneous||同类的
+dignity||庄重；尊严
+routine||日常的 常规
+tumble||跌倒，摔下，滚下；翻滚
+arouse||唤起
+commend||称赞，表扬；推荐
+provision||规定，条款，条项
+ascend||上升
+tunnel||挖， 开 隧道，坑道，地道
+resume||简历
+respective||各自的
+prejudice||偏见
+dwarf||矮子，侏儒
+primary||首要的， 主要的；基本的
+segregate||使隔离， 使分开
+cope||应付， 处理
+infectious||感染的，传染的
+legislation||立法
+turbulent||动荡的，骚乱的
+contaminate||污染，弄脏
+ridiculous||滑稽的，可笑的
+controversy||争议
+turnover||营业额， 成交量；人员调整， 人员更替率
+array||排列 陈列
+expand||扩大， 膨胀
+perplex||迷惑，困惑，难住
+disposal||处理；支配
+naive||幼稚的；天真的
+fitting||适当的 配件
+complexion||肤色， 面色；局面
+forthcoming||即将来临的
+principle||道德原则；原则
+confer||授予
+intuition||直觉；由直觉获知的信息
+deprive||剥夺
+tutor||辅导
+twist||扭曲
+isle||小岛， 岛
+accordance||一致， 和谐， 符合
+crash||猛撞
+ultimate||最终的
+constitution||体格，素质
+aerial||空气的；航空的
+ultraviolet||紫外的
+renaissance||文艺复兴， 文艺复兴时期；复兴， 再生
+recover||重新获得， 挽回；恢复
+fantasy||想象， 幻想；想象的产物
+rational||合理的；适度的
+schedule||计划表
+luggage||行李
+porch||门廊
+committee||委员会， 全体委员
+garbage||垃圾， 废物；废话
+deficit||赤字
+unanimous||一致的
+underestimate||低估
+undergo||经历；经受， 忍受
+discrepancy||不符合， 不一致
+crowd||聚集， 挤， 涌 群，一批 挤；挤满
+diplomat||外交官， 外交家；有交际手腕的人， 圆滑的人
+instance||例子， 实例， 事例
+clash||冲突，抵触；碰撞声
+motive||发动的，运动的
+preview||预映， 预演；预告
+despise||鄙视， 看不起
+underlying||潜在的，基础的
+confine||限制
+barrier||障碍，阻碍
+identical||相同的
+convenience||方便；便利设施
+undermine||削弱
+unemployment||失业；失业人数
+bonus||奖金， 红利；额外给予的东西
+degrade||使降低；使堕落
+unfold||展开
+bounce||弹起，反弹，颠跳 弹， 反弹
+scar||瘢痕
+hoist||升起，扯起来
+constitute||构成，组成
+default||不履行义务 不履行义务
+execution||实行，执行；处死刑
+recite||背诵， 朗诵；列举， 一一说出
+consumer||消费者，用户
+clip||剪；剪辑报刊
+unify||使联合， 统一；使相同， 使一致
+muscular||肌肉发达的，强健的
+optimistic||乐观的
+rip||撕，扯破，划破
+obedient||服从的，顺从的
+unique||无可匹敌的；极好的
+blank||空白的；茫然的，无表情的 空白
+luminous||发光的；夜明的
+quota||配额
+esthetic||美学的， 审美的；悦目的， 雅致的
+shatter||粉碎，破碎；毁坏
+evident||明显的， 明白的
+unity||单一， 统一， 团结；和睦， 协调
+universe||宇宙， 世界；领域， 范围
+update||更新；使现代化 最新信息
+heighten||加高，提高；增加
+profess||表示， 承认；宣称信仰
+grip||抓住
+upgrade||升级
+rejoice||感到高兴， 充满喜悦
+obstacle||阻碍
+partial||部分的；不公平的
+degenerate||衰退，堕落，蜕化 衰退的，堕落的 堕落者
+notify||通知，告知；报告
+primitive||原始的；简单的
+composite||合成的 合成物
+inhabit||居住于， 栖居于
+fatal||致命的
+overpass||天桥， 立交桥
+equality||等同；平等
+multiply||增加， 繁殖；乘
+presentation||展示；讲话
+canvas||帆布；帆布画布， 油画
+awkward||尴尬的；棘手的
+precede||先于…，领先
+communication||通讯， 交流， 交际；通信工具， 交通联系
+bibliography||参考书目；书目
+pattern||模式
+uphold||维护
+reject||舍弃，抛弃；排斥
+upright||挺直着， 竖立着 垂直的；正直的，诚实的
+diversion||转移；娱乐
+probe||探针 用探针探查
+formulate||制定，规划
+sovereign||君主 统治的
+impose||强加于
+skeleton||骨骼，骷髅；骨架
+buck||反对 美元
+champagne||香槟酒
+agent||代理人， 代理商；政府代表
+duplicate||副本，复制品
+perfection||尽善尽美；无比精确
+appropriate||适当的
+consistent||一致的
+urban||城市的，都市的
+characteristic||特有的，典型的 特性
+exert||施加
+adjoin||贴近，毗连；靠近
+consent||同意
+generous||慷慨的
+crush||压碎，压榨
+combine||结合，联合；化合 联合企业
+snatch||一把抓住 夺，夺走，抢走；一下子拉，一把抓住
+propagate||传播，普及；繁殖
+urge||催促
+circumstance||情况，环境
+utilize||利用
+equip||装备， 配备；使有准备
+contradict||反驳，否认
+deport||把…驱逐出境
+quartz||石英
+consumption||消耗；消费
+versus||对
+disable||丧失能力， 伤残
+orient||使确定方向；使适应
+estimate||估计；评价 估计
+miniature||微型的
+ferry||渡船 运送
+distract||分心，分散注意
+owl||猫头鹰
+irony||讽刺
+venture||冒险；大胆行事 风险投资，风险项目 拿…冒险
+contrive||谋划， 策划；设法做到
+accelerate||加速
+enroll||登记，招收，参军
+constrain||限制
+refreshment||恢复，爽快
+utmost||最远的 极限
+vent||通风口，排放口；开衩 表达， 发泄
+council||理事会， 委员会
+sacrifice||n&牺牲， 舍身；献祭， 供奉
+consult||咨询
+penguin||企鹅
+efficiency||效率；功效， 效能
+assignment||任务；指定的作业
+bronze||青铜色
+sake||缘故， 理由
+vacant||空的， 未被占用的；空缺的
+sensible||理智的
+humble||谦逊的；地位低下的
+illusion||幻想；错觉
+definition||定义， 释义， 定界；清晰， 鲜明
+anxiety||焦虑
+vain||徒劳的；自负的
+courtesy||礼貌，谦恭
+authentic||真的， 真正的；可靠的， 可信的
+ivory||象牙；乳白色
+pearl||珍珠；珠状物
+comprehension||理解， 理解力， 领悟；理解力测验
+slap||掴 巴掌
+valid||有效的， 正当的；有根据的， 有理的
+boom||繁荣
+bacteria||细菌
+deem||认为
+overwhelming||压倒性的
+rebel||反叛， 造反；反对， 不服从 反叛分子，反对者
+murmur||低沉连续的声音
+occupation||职业
+minimize||使减到最小
+employment||工作；雇用
+valve||阀，阀门；电子管
+patent||专利的 专利
+gasp||喘气，倒抽气 喘着气说出 喘气， 倒抽气
+spine||脊柱， 脊椎；刺， 刺毛
+process||过程；制作方法
+masculine||男性的
+accessory||同谋，帮凶 附属的
+explore||探险， 探索；仔细查阅， 探究
+furious||生气的；激烈的
+van||大篷车， 运货车
+variation||变化
+masterpiece||杰作
+chorus||合唱，齐声说
+accord||符合；协议
+various||各种各样的， 不同的
+regulation||规则；管理
+collision||碰撞；冲突， 抵触
+fake||假货
+epoch||时代；历元
+semester||学期
+basis||基础， 根据；原则
+entity||实体， 独立存在体， 实际存在物
+drastic||激烈的；严厉的
+intent||目不转睛的，热切的
+jeopardize||危害，危及
+liable||有责任的
+inland||国内的；内地的
+crucial||关键的
+account||说明…的原因；占… 记述
+petty||细小的；器量小的
+brink||边缘， 边沿
+revenge||报复，报仇 为…报仇， 报…之仇
+vast||巨大的， 大量的；浩瀚的
+vegetation||植物， 草木
+vehicle||车辆
+respond||回答， 答复；作出反应， 响应
+occupy||占领；占
+priest||神父， 牧师
+resemblance||相似，相似性
+pact||契约， 协定， 条约
+hurl||猛投
+veil||以面纱遮掩；遮盖
+equivalent||等面积的
+federation||联合会；联邦
+rhythm||节奏
+dramatic||引人注目的， 激动人心的；戏剧的
+blink||眨眼睛；闪亮，闪烁 眨眼睛
+vein||静脉，血管；矿脉
+comply||应允，遵照，照做
+hop||单足跳
+comparison||比较， 对照；比拟， 比喻
+solution||解决，解决方法；溶液
+decorate||装饰， 装潢， 修饰
+format||形式
+auction||n&拍卖
+medium||中等的 媒质，媒介物；传导体
+occasional||偶尔的， 间或发生的
+equator||赤道，天球赤道
+magnet||有吸引力的人
+velocity||迅速，快速
+inspiration||灵感；妙想
+extensive||广阔的；广泛的
+bulletin||告示，公告，公报
+reciprocal||相互的；互利的
+contradiction||矛盾， 不一致；否认， 反驳
+radius||半径距离，半径范围
+knob||球形把手， 球形柄；旋钮
+repertoire||全部节目
+obscure||无名的；鲜为人知的
+migrate||移民；迁徙
+irrigation||灌溉
+velvet||丝绒制的；柔软光滑的
+blaze||使燃烧，燃烧
+prevalent||流行的；盛行的
+executive||执行官
+pilgrim||香客，朝圣者
+commit||犯， 干；使承诺
+leisure||空闲时间；悠闲
+cycle||n&自行车、 摩托车；循环
+manufacturer||制造商， 制造厂
+preserve||保存，保护
+adore||崇拜，爱慕；很喜欢
+clamp||夹住，夹紧 夹子
+premature||比预期时间早的；不成熟的， 仓促的
+chase||n&追逐， 追赶， 追求
+delicate||细微的；精细的
+incidentally||顺便地，附带
+initiative||主动性
+perfume||香水，香料，香气 使充满芳香；洒香水于`;
+
 const STORE_KEY = 'cet6_boss_mvp_v2';
 
 /* ============================================================
@@ -1638,11 +2176,11 @@ function loadSave(){
         unlocked: Array.isArray(s.unlocked)?s.unlocked:[],
         customBooks: Array.isArray(s.customBooks)?s.customBooks:[],
         activeBookId: s.activeBookId || 'preset',
-        settings: Object.assign({groupSize:3,difficulty:'normal',muted:false,hint:false}, s.settings||{})
+        settings: Object.assign({groupSize:3,difficulty:'normal',muted:false,hint:false,freqs:s.settings&&Array.isArray(s.settings.freqs)?s.settings.freqs:['high','mid']}, s.settings||{})
       };
     }
   }catch(e){}
-  return {unlocked:[],customBooks:[],activeBookId:'preset',settings:{groupSize:3,difficulty:'normal',muted:false,hint:false}};
+  return {unlocked:[],customBooks:[],activeBookId:'preset',settings:{groupSize:3,difficulty:'normal',muted:false,hint:false,freqs:['high','mid']}};
 }
 let save = loadSave();
 function persist(){ try{ localStorage.setItem(STORE_KEY,JSON.stringify(save)); }catch(e){} }
@@ -1652,11 +2190,24 @@ function allBooks(){
     {id:'preset',name:'六级核心词（内置）',words:BASE_WORDS},
     {id:'high',name:'六级高频词（内置）',words:HIGH_WORDS},
     {id:'mid',name:'六级中频词（内置）',words:MID_WORDS},
+    {id:'low',name:'六级低频词（内置）',words:LOW_WORDS},
     ...save.customBooks
   ];
 }
 function activeBook(){ return allBooks().find(b=>b.id===save.activeBookId) || allBooks()[0]; }
 function poolWords(){ const w=activeBook().words; return w.length?w:BASE_WORDS; }
+const FREQ_OPTS=[
+  {id:'preset',label:'核心词',color:'#ff6b8b'},
+  {id:'high',label:'高频',color:'#ff8a3d'},
+  {id:'mid',label:'中频',color:'#ffd24d'},
+  {id:'low',label:'低频',color:'#9dc45b'}
+];
+/* 战斗词池：按开始页勾选的频率合并；未勾选任何频率时回退到当前词书 */
+function battlePool(){
+  const ids=save.settings.freqs||[];
+  const pool=allBooks().filter(b=>ids.includes(b.id)).flatMap(b=>b.words);
+  return pool.length?pool:poolWords();
+}
 function isUnlocked(word){ return save.unlocked.includes(String(word).toLowerCase()); }
 function unlockWord(word){
   const key=String(word).toLowerCase();
@@ -1719,7 +2270,8 @@ function buildFreqBook(raw){
 }
 const HIGH_WORDS=buildFreqBook(RAW_HIGH);
 const MID_WORDS=buildFreqBook(RAW_MID);
-function isBuiltinBook(id){ return id==='preset'||id==='high'||id==='mid'; }
+const LOW_WORDS=buildFreqBook(RAW_LOW);
+function isBuiltinBook(id){ return id==='preset'||id==='high'||id==='mid'||id==='low'; }
 function skillInfo(key,wordObj){
   if(CONFIG.skills[key]) return Object.assign({},CONFIG.skills[key]);
   const h=hashOf(key);
@@ -1878,6 +2430,30 @@ function renderDifficulties(){
   });
 }
 
+/* ---------- 词频选择 ---------- */
+function renderFreqOpts(){
+  const box=$('freqOpts'); if(!box) return;
+  const ids=save.settings.freqs||[];
+  const books=allBooks();
+  box.innerHTML=FREQ_OPTS.map(f=>{
+    const b=books.find(x=>x.id===f.id);
+    const n=b?b.words.length:0;
+    const on=ids.includes(f.id);
+    return '<label class="freq-opt'+(on?' on':'')+'" style="'+(on?'border-color:'+f.color:'')+'">'+
+      '<input type="checkbox" data-freq="'+f.id+'"'+(on?' checked':'')+'>'+
+      '<span>'+f.label+'</span><span class="cnt">'+n+'</span></label>';
+  }).join('');
+  const total=battlePool().length;
+  $('freqNote').textContent='已选 '+total+' 词进入战斗池 · 可多选混合';
+  box.querySelectorAll('[data-freq]').forEach(cb=>{
+    cb.onchange=()=>{
+      const set=new Set(save.settings.freqs||[]);
+      if(cb.checked) set.add(cb.dataset.freq); else set.delete(cb.dataset.freq);
+      save.settings.freqs=[...set]; persist(); Sound.play('click'); renderFreqOpts();
+    };
+  });
+}
+
 /* ---------- 开始 / 出题 ---------- */
 function startGame(){
   Sound.init(); Sound.play('click');
@@ -1888,7 +2464,7 @@ function startGame(){
   nextGroup();
 }
 function buildQueue(){
-  const pool=poolWords();
+  const pool=battlePool();
   let bag=shuffle(pool), q=[];
   while(q.length<S.groupSize){
     if(!bag.length) bag=shuffle(pool);
@@ -2537,7 +3113,12 @@ function renderBookCustom(){
   html+='<div id="importPreviewBox"></div></div>';
   html+='<p class="locked-note" style="margin-top:14px">当前编辑：'+activeBook().name+'。内置词书不可修改；自建词可加入战斗和练习。</p>';
   $('bookBody').innerHTML=html;
-  $('bookBody').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{ save.activeBookId=b.dataset.use; persist(); renderBookCustom(); showToast('已切换词书'); });
+  $('bookBody').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{
+    save.activeBookId=b.dataset.use;
+    // 内置词书：同步开始页频率为只选这一本；自建词书：清空频率以回退到当前词书
+    save.settings.freqs=isBuiltinBook(b.dataset.use)?[b.dataset.use]:[];
+    persist(); renderBookCustom(); renderFreqOpts(); showToast('已切换词书');
+  });
   $('bookBody').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
     save.customBooks=save.customBooks.filter(x=>x.id!==b.dataset.del);
     if(save.activeBookId===b.dataset.del) save.activeBookId='preset';
@@ -2625,7 +3206,7 @@ $('bookBtn').onclick=openBook;
 $('bookClose').onclick=closeBook;
 $('hintBtn').onclick=()=>toggleHint();
 $('nextBtn').onclick=()=>{ clearInterval(S.resultTimer); nextGroup(); };
-$('quitBtn').onclick=()=>{ clearInterval(S.resultTimer); cancelTimer(); setScreen('start'); renderDifficulties(); };
+$('quitBtn').onclick=()=>{ clearInterval(S.resultTimer); cancelTimer(); setScreen('start'); renderDifficulties(); renderFreqOpts(); };
 $('muteBtn').onclick=()=>{
   save.settings.muted=!save.settings.muted; persist();
   $('muteBtn').textContent=save.settings.muted?'🔇 静音':'🔊 音效';
@@ -2646,6 +3227,7 @@ $('groupSize').value=S.groupSize;
 $('hintSwitch').checked=!!save.settings.hint;
 $('muteBtn').textContent=save.settings.muted?'🔇 静音':'🔊 音效';
 renderDifficulties();
+renderFreqOpts();
 </script>
 </body>
 </html>
