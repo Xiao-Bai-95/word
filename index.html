@@ -3064,38 +3064,57 @@ function setScreen(name){
   saveRun();
 }
 
-/* ---------- 游戏进度自动保存（防预览面板/浏览器刷新打断） ---------- */
-const RUN_KEY='cet6_boss_run_v1';
+/* ---------- 游戏进度自动保存（防预览面板/浏览器刷新打断） ----------
+   根因说明：预览面板的 iframe 被重建、手机切后台或浏览器刷新时，
+   sessionStorage 会被清空，导致进度丢失后回到主界面。
+   这里改为 localStorage 为主 + sessionStorage 为辅双写，读取时取时间戳最新的一份。 */
+const RUN_KEY='cet6_boss_run_v2';
+const RUN_KEY_OLD='cet6_boss_run_v1';
+function _readStore(key){
+  const out=[];
+  try{ const raw=localStorage.getItem(key); if(raw) out.push(JSON.parse(raw)); }catch(e){}
+  try{ const raw=sessionStorage.getItem(key); if(raw) out.push(JSON.parse(raw)); }catch(e){}
+  return out;
+}
+function _validRun(r){
+  return !!(r && Array.isArray(r.queue) && r.queue.length && (r.screen==='game'||r.screen==='result'));
+}
 function saveRun(){
-  // 只存可序列化的进度；刷新后恢复，关标签页自动清除
-  if(S.screen==='start'){ try{sessionStorage.removeItem(RUN_KEY);}catch(e){} return; }
+  // 只存可序列化的进度；每题/每组/每次切屏都写，刷新或 iframe 重建后自动恢复
+  if(S.screen==='start'){ clearRun(); return; }
+  let raw;
   try{
-    sessionStorage.setItem(RUN_KEY, JSON.stringify({
+    raw=JSON.stringify({
       screen:S.screen, difficulty:S.difficulty, groupSize:S.groupSize,
       queue:S.queue, index:S.index, results:S.results,
-      combo:S.combo, coins:S.coins
-    }));
-  }catch(e){}
+      combo:S.combo, coins:S.coins, savedAt:Date.now()
+    });
+  }catch(e){ return; }
+  try{ localStorage.setItem(RUN_KEY,raw); }catch(e){}
+  try{ sessionStorage.setItem(RUN_KEY,raw); }catch(e){}
 }
 function loadRun(){
-  try{
-    const raw=sessionStorage.getItem(RUN_KEY); if(!raw) return null;
-    const r=JSON.parse(raw);
-    if(!r || !Array.isArray(r.queue) || !r.queue.length) return null;
-    if(r.screen!=='game' && r.screen!=='result') return null;
-    return r;
-  }catch(e){ return null; }
+  const all=_readStore(RUN_KEY).concat(_readStore(RUN_KEY_OLD)).filter(_validRun);
+  if(!all.length) return null;
+  all.sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
+  return all[0];
 }
-function clearRun(){ try{sessionStorage.removeItem(RUN_KEY);}catch(e){} }
+function clearRun(){
+  [RUN_KEY,RUN_KEY_OLD].forEach(k=>{
+    try{ localStorage.removeItem(k); }catch(e){}
+    try{ sessionStorage.removeItem(k); }catch(e){}
+  });
+}
 function restoreRun(){
   const r=loadRun(); if(!r) return false;
   S.difficulty=CONFIG.difficulties[r.difficulty]?r.difficulty:'normal';
   S.groupSize=r.groupSize||3;
-  S.queue=r.queue; S.index=r.index||0; S.results=r.results||[];
+  S.queue=r.queue; S.index=Math.min(r.index||0, r.queue.length-1); S.results=r.results||[];
   S.combo=r.combo||0; S.coins=r.coins||0;
   clearInterval(S.resultTimer); cancelTimer();
   if(r.screen==='result'){ showResult(); }
   else{ setScreen('game'); updateHUD(); renderRound(); }
+  setTimeout(()=>showToast('↩ 已自动恢复上次战斗进度'),400);
   return true;
 }
 function updateHUD(){
