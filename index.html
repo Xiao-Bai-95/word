@@ -1758,7 +1758,7 @@ const Importer = {
 function renderBookCustom(){
   const books=allBooks();
   let html='<div class="book-section-title">切换词书</div>';
-  html+=books.map(b=>'<div class="word-row" style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:14px">'+b.name+'</b><span class="locked-note" style="margin:0">'+b.words.length+' 词</span>'+(b.id==='preset'?'':'<button class="mini-btn" data-use="'+b.id+'">使用</button><button class="mini-btn danger" data-del="'+b.id+'">删</button>')+'</div>').join('');
+  html+=books.map(b=>'<div class="word-row" style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:14px">'+b.name+(b.id===save.activeBookId?' <span style="color:#9dff5a">· 当前</span>':'')+'</b><span class="locked-note" style="margin:0">'+b.words.length+' 词</span>'+(b.id===save.activeBookId?'':'<button class="mini-btn" data-use="'+b.id+'">使用</button>')+(isBuiltinBook(b.id)?'':'<button class="mini-btn danger" data-del="'+b.id+'">删</button>')+'</div>').join('');
   html+='<div class="book-section-title" style="margin-top:18px">新建词书</div>';
   html+='<div class="form-row"><input id="newBookName" placeholder="词书名称，如：六级高频 50 词"><button class="mini-btn" id="addBookBtn">创建</button></div>';
   html+='<div class="book-section-title" style="margin-top:18px">向当前词书添加单词</div>';
@@ -1790,7 +1790,7 @@ function renderBookCustom(){
   };
   $('addWordBtn').onclick=()=>{
     const b=activeBook();
-    if(b.id==='preset') return showToast('请先创建或切换到自建词书');
+    if(isBuiltinBook(b.id)) return showToast('请先创建或切换到自建词书');
     const w=$('nw').value.trim(), ph=$('nph').value.trim(), mean=$('nmean').value.trim();
     if(!w||!mean) return showToast('英文和中文词义必填');
     const dis=$('ndis').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
@@ -1840,7 +1840,7 @@ function renderBookCustom(){
       save.customBooks.push(book); save.activeBookId=id;
     }else{
       book=activeBook();
-      if(book.id==='preset') return showToast('内置词书不可修改，请选择「新建词书并导入」');
+      if(isBuiltinBook(book.id)) return showToast('内置词书不可修改，请选择「新建词书并导入」');
     }
     const existing=new Set(book.words.map(w=>String(w.word).toLowerCase()));
     const fresh=r.words.filter(w=>!existing.has(w.word.toLowerCase()));
