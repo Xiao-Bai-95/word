@@ -516,347 +516,1109 @@ const BASE_WORDS = [
 ];
 
 /* 六级高频 / 中频词表：word|音标|中文。格式为紧凑三列，便于继续追加。 */
-const RAW_HIGH = `abandon|/əˈbændən/|放弃
-absorb|/əbˈsɔːb/|吸收
-abstract|/ˈæbstrækt/|抽象的
-abundant|/əˈbʌndənt/|丰富的
-accelerate|/əkˈseləreɪt/|加速
-access|/ˈækses/|使用权；进入
-accommodate|/əˈkɒmədeɪt/|容纳；适应
-accompany|/əˈkʌmpəni/|陪伴
-accomplish|/əˈkʌmplɪʃ/|完成
-account|/əˈkaʊnt/|账户；说明
-accumulate|/əˈkjuːmjuleɪt/|积累
-accurate|/ˈækjərət/|准确的
-achieve|/əˈtʃiːv/|达成
-acquire|/əˈkwaɪə/|获得
-adapt|/əˈdæpt/|适应
-adequate|/ˈædɪkwət/|足够的
-adjust|/əˈdʒʌst/|调整
-admit|/ədˈmɪt/|承认
-adopt|/əˈdɒpt/|采用；收养
-advantage|/ədˈvɑːntɪdʒ/|优势
-affect|/əˈfekt/|影响
-afford|/əˈfɔːd/|负担得起
-alternative|/ɔːlˈtɜːnətɪv/|替代方案
-ambitious|/æmˈbɪʃəs/|有抱负的
-analyze|/ˈænəlaɪz/|分析
-annual|/ˈænjuəl/|年度的
-anxiety|/æŋˈzaɪəti/|焦虑
-apparent|/əˈpærənt/|明显的
-appeal|/əˈpiːl/|吸引力；呼吁
-appreciate|/əˈpriːʃieɪt/|欣赏；感激
-approach|/əˈprəʊtʃ/|方法；接近
-appropriate|/əˈprəʊpriət/|恰当的
-approve|/əˈpruːv/|批准
-argue|/ˈɑːɡjuː/|争论
-arise|/əˈraɪz/|出现
-arrange|/əˈreɪndʒ/|安排
-assess|/əˈses/|评估
-assign|/əˈsaɪn/|分配
-assume|/əˈsjuːm/|假定
-attitude|/ˈætɪtjuːd/|态度
-attribute|/əˈtrɪbjuːt/|归因于
-available|/əˈveɪləbl/|可获得的
-avoid|/əˈvɔɪd/|避免
-aware|/əˈweə/|意识到的
-barrier|/ˈbæriə/|障碍
-behave|/bɪˈheɪv/|表现
-benefit|/ˈbenɪfɪt/|益处
-boost|/buːst/|提振
-brief|/briːf/|简短的
-budget|/ˈbʌdʒɪt/|预算
-calculate|/ˈkælkjuleɪt/|计算
-campaign|/kæmˈpeɪn/|运动；战役
-capable|/ˈkeɪpəbl/|有能力的
-capacity|/kəˈpæsəti/|容量
-challenge|/ˈtʃælɪndʒ/|挑战
-claim|kleɪm|声称
-classify|/ˈklæsɪfaɪ/|分类
-collapse|/kəˈlæps/|倒塌
-commit|/kəˈmɪt/|承诺；犯下
-compete|/kəmˈpiːt/|竞争
-complain|/kəmˈpleɪn/|抱怨
-component|/kəmˈpəʊnənt/|组成部分
-comprehensive|/ˌkɒmprɪˈhensɪv/|全面的
-concentrate|/ˈkɒnsntreɪt/|集中
-concept|/ˈkɒnsept/|概念
-conclude|/kənˈkluːd/|推断出
-conduct|/kənˈdʌkt/|实施
-confident|/ˈkɒnfɪdənt/|自信的
-confirm|/kənˈfɜːm/|确认
-conflict|/ˈkɒnflɪkt/|冲突
-confront|/kənˈfrʌnt/|面对
-consequence|/ˈkɒnsɪkwəns/|后果
-considerable|/kənˈsɪdərəbl/|相当大的
-consist|/kənˈsɪst/|由…组成
-constant|/ˈkɒnstənt/|持续的
-construct|/kənˈstrʌkt/|建造
-consult|/kənˈsʌlt/|咨询
-consume|/kənˈsjuːm/|消耗
-context|/ˈkɒntekst/|语境
-contribute|/kənˈtrɪbjuːt/|贡献
-convenient|/kənˈviːniənt/|便利的
-convey|/kənˈveɪ/|传达
-convince|/kənˈvɪns/|说服
-cooperate|/kəʊˈɒpəreɪt/|合作
-coordinate|/kəʊˈɔːdɪneɪt/|协调
-crucial|/ˈkruːʃl/|关键的
-declare|/dɪˈkleə/|宣布
-decline|/dɪˈklaɪn/|下降；婉拒
-demonstrate|/ˈdemənstreɪt/|论证；演示
-deny|/dɪˈnaɪ/|否认
-depend|/dɪˈpend/|依赖
-derive|/dɪˈraɪv/|源于
-deserve|/dɪˈzɜːv/|值得
-despite|/dɪˈspaɪt/|尽管
-determine|/dɪˈtɜːmɪn/|决定
-devote|/dɪˈvəʊt/|投入
-distinguish|/dɪˈstɪŋɡwɪʃ/|区分
-distribute|/dɪˈstrɪbjuːt/|分发
-diverse|/daɪˈvɜːs/|多样的
-dominate|/ˈdɒmɪneɪt/|支配
-maintain|/meɪnˈteɪn/|维持
-majority|/məˈdʒɒrəti/|多数
-manage|/ˈmænɪdʒ/|管理
-mature|/məˈtʃʊə/|成熟的
-mental|/ˈmentl/|精神的
-minimize|/ˈmɪnɪmaɪz/|最小化
-moderate|/ˈmɒdərət/|适度的
-modify|/ˈmɒdɪfaɪ/|修改
-monitor|/ˈmɒnɪtə/|监控
-motivate|/ˈməʊtɪveɪt/|激励
-mutual|/ˈmjuːtʃuəl/|相互的
-negative|/ˈneɡətɪv/|消极的
-neglect|/nɪˈɡlekt/|忽视
-negotiate|/nɪˈɡəʊʃieɪt/|谈判
-nevertheless|/ˌnevəðəˈles/|然而
-notion|/ˈnəʊʃn/|概念
-novel|/ˈnɒvl/|小说；新颖的
-obvious|/ˈɒbviəs/|明显的
-occupy|/ˈɒkjupaɪ/|占据
-occur|/əˈkɜː/|发生
-offer|/ˈɒfə/|提供
-operate|/ˈɒpəreɪt/|运作
-opportunity|/ˌɒpəˈtjuːnəti/|机会
-oppose|/əˈpəʊz/|反对
-option|/ˈɒpʃn/|选择
-original|/əˈrɪdʒənl/|原始的
-outcome|/ˈaʊtkʌm/|结果
-overcome|/ˌəʊvəˈkʌm/|克服
-participate|/pɑːˈtɪsɪpeɪt/|参与
-perceive|/pəˈsiːv/|察觉
-permanent|/ˈpɜːmənənt/|永久的
-perspective|/pəˈspektɪv/|视角
-phenomenon|/fəˈnɒmɪnən/|现象
-policy|/ˈpɒləsi/|政策
-positive|/ˈpɒzətɪv/|积极的
-potential|/pəˈtenʃl/|潜在的
-precise|/prɪˈsaɪs/|精确的
-predict|/prɪˈdɪkt/|预测
-preserve|/prɪˈzɜːv/|保护
-previous|/ˈpriːviəs/|先前的
-primary|/ˈpraɪməri/|主要的
-principle|/ˈprɪnsəpl/|原则
-priority|/praɪˈɒrəti/|优先
-procedure|/prəˈsiːdʒə/|程序
-process|/ˈprəʊses/|过程
-profit|/ˈprɒfɪt/|利润
-promote|/prəˈməʊt/|促进
-propose|/prəˈpəʊz/|提议
-provide|/prəˈvaɪd/|提供
-pursue|/pəˈsjuː/|追求`;
+/* 六级高频 / 中频词表（据《新东方六级词汇·词根+联想记忆法 乱序版》整理）：word|音标|中文释义。格式为紧凑三列，便于继续追加。 */
+const RAW_HIGH = `spite|/spait/|恶意；怨恨
+luxury|/'lʌkʃəri、'lʌɡʒəri/|奢侈，奢华；奢侈品
+accommodate|/ə'kɔmədeit/|供应；使适应
+primarily|/'praimərəli、prai'me-/|主要地，根本上；首先
+setback|/'setbæk/|挫折；逆流
+restrain|/ri'strein/|抑制，控制；制止
+gossip|/'ɡɔsip/|小道传闻；随笔
+reward|/ri'wɔ:d/|报酬；酬谢
+maintain|/mein'tein/|维持；维修
+define|/di'fain/|定义；使明确
+harmony|/'hɑ:məni/|协调；融洽
+arrogant|/'ærəɡənt/|自大的，傲慢的
+afford|/ə'fɔ:d/|给予，提供；买得起
+argue|/'ɑɡju:/|争论，辩论；提出理由 辩论，争论
+paradise|/'pærədais/|天堂
+plea|/pli:/|恳求，请求；辩解，辩护
+merely|/'miəli/|仅仅，只不过；只是
+flat|/flæt/|平坦的；单调的
+ponder|/'pɔndə/|仔细考虑；衡量 沉思
+ignite|/iɡ'nait/|点燃；使燃烧
+asset|/'æset/|资产；有用的东西
+decent|/'di:sənt/|得体的；正派的
+recipe|/'resipi/|食谱；/ 医 / 处方
+premier|/'premjə、pri'miə、'pri:m-/|第一的；最初的 总理，首相
+casual|/'kæʒjuəl/|偶然的；随便的
+severe|/si'viə/|严厉的；苛刻的
+propel|/prəu'pel/|推进；驱使
+authorize|/'ɔ:θəraiz/|批准，认可；授权给
+instruct|/in'strʌkt/|命令；教授
+lure|/ljuə/|诱惑物；诱惑
+genuine|/'dʒenjuin/|真实的，真正的；诚恳的
+emergency|/i'mə:dʒənsi/|紧急情况；突发事件
+consensus|/kən'sensəs/|一致；舆论
+artery|/'ɑ:təri/|动脉；干道
+internal|/in'tə:nəl/|国内的；内部的
+splash|/splæʃ/|溅，泼；用 ... 使液体飞溅 飞溅的水
+calorie|/'kæləri/|卡路里
+accommodation|/ə、kɔmə'deiʃən/|调节；住处，膳宿
+background|/'bækɡraund/|背景；隐蔽的位置 作 … 的背景 背景的
+spoil|/spɔil/|溺爱；糟蹋
+represent|/、repri'zent/|表现；描绘
+sponge|/spʌndʒ/|抹掉；用海绵擦拭
+hostile|/'hɔstail、-təl/|敌对的，敌方的；怀敌意的 敌对
+chord|/kɔ:d/|弦；和弦
+feeble|/'fi:bl/|微弱的，无力的；虚弱的
+spontaneous|/spɔn'teiniəs/|自发的；自然的
+spouse|/spaus/|配偶 和 … 结婚
+sparkle|/'spɑ:kl/|活力；火花
+receipt|/ri'si:t/|收到；收据
+compliment|/'kɔmplimənt/|恭维；问候
+poverty|/'pɔvəti/|贫困；缺少
+scandal|/'skændəl/|丑闻；流言蜚语
+overthrow|/、əuvə'θrəu、'əuvəθrəu/|推翻；倾覆
+repression|/ri'preʃən/|抑制，压抑；镇压
+abstract|/'æbstrækt、æb'strækt/|抽象；摘要
+ensue|/in'sju:/|跟着发生，接着发生；继起 追求
+cognitive|/'kɔɡnitiv/|认知的，认识的
+notion|/'nəuʃən/|概念；见解
+lubricate|/'lubrikeit/|润滑；涂油
+sprinkle|/'spriŋkl/|少量；撒，洒 洒
+acute|/ə'kju:t/|严重的，急性的；激烈的
+shipment|/'ʃipmənt/|装货；装载的货物
+comparable|/'kɔmpərəbl/|比得上的；可比较的
+spy|/spai/|侦察；发现
+pedestrian|/pi'destriən/|徒步的；缺乏想像力的 行人
+interaction|/、intər'ækʃən/|交互作用；相互作用
+faculty|/'fækəlti/|能力；全体教员
+clutch|/klʌtʃ/|控制；手
+biography|/bai'ɔɡrəfi/|传记；档案
+mourn|/mɔ:n、məun/|哀悼；服丧
+limp|/limp/|柔软的，无力的；软弱的 跛行，一拐一拐地走
+squad|/skwɔd/|/ 军 / 班；小队
+insect|/'insekt/|昆虫；卑鄙的人
+proficiency|/prəu'fiʃənsi/|精通，熟练
+sentiment|/'sentimənt/|感情，情绪；观点
+gear|/ɡiə/|齿轮；传动装置
+literacy|/'litərəsi/|读写能力；精通文学
+rectify|/'rektifai/|改正；/ 电 / 整流
+overhead|/'əuvəhed、、əuvə'hed/|在头顶上；在空中
+frequent|/'fri:kwənt、fri'kwent/|时常发生的；频繁的
+destiny|/'destini/|命运，定数，天命
+cellar|/'selə/|地窖；酒窖
+gigantic|/、dʒai'ɡæntik/|巨大的，庞大的
+classical|/'klæsikəl/|古典的；经典的
+reclaim|/ri'kleim/|开拓；回收再利用
+orientation|/、ɔ:rien'teiʃən、əu-/|方向；定向
+huddle|/'hʌdl/|把 ... 挤在一起；使缩成一团
+hasty|/'heisti/|匆忙的；轻率的
+cancer|/'kænsə/|癌症；恶性肿瘤
+breed|/bri:d/|繁殖；饲养
+finance|/fai'næns/|财政，财政学；金融 负担经费，供给 … 经费 筹
+imaginative|/i'mædʒinətiv/|虚构的；富于想像的
+establish|/i'stæbliʃ/|建立；安置
+reconcile|/'rekənsail/|使一致；使和解
+fracture|/'fræktʃə/|破裂，断裂；骨折 破裂
+enthusiastic|/in、θju:zi'æstik/|热心的；热情的
+priority|/prai'ɔrəti/|优先；优先权
+nutrition|/nju:'triʃən/|营养，营养学；营养品
+contest|/'kɔntest、kən'test/|争辩；提出质疑 竞争
+deviate|/'di:vieit、'di:viət/|越轨；脱离 使偏离
+pamphlet|/'pæmflit/|小册子
+discriminate|/dis'krimineit、dis'kriminət/|区别；辨别
+rivalry|/'raivəlri/|竞争；竞赛
+competence|/'kɔmpitəns/|能力，胜任；权限
+barricade|/、bæri'keid、'bæri-/|路障；街垒
+glamour|/'ɡlæmə/|魅力，魔力；迷人的美 迷惑，迷住
+nourish|/'nʌriʃ、'nə:-/|滋养；怀有
+stab|/stæb/|刺；刺穿
+accumulate|/ə'kju:mjuleit/|累积；积聚 积攒
+armor|/'ɑ:mə/|装甲；盔甲 为 … 装甲
+slip|/slip/|犯错；滑倒
+enlighten|/in'laitən/|启发，启蒙；教导，开导
+idiom|/'idiəm/|成语，习语；土话
+progressive|/prəu'ɡresiv/|进步的；先进的 改革论者
+booth|/bu:ð、bu:θ/|货摊；公用电话亭
+appendix|/ə'pendiks/|附录；阑尾
+corrode|/kə'rəud/|侵蚀；损害 受腐蚀
+groove|/ɡru:v/|凹槽，槽；最佳状态
+owe|/əu/|感激；欠
+complaint|/kəm'pleint/|抱怨；诉苦
+stability|/stə'biliti/|稳定性；坚定，恒心
+stabilize|/'steibilaiz/|使稳固，使安定 稳定，安定
+propaganda|/、prɔpə'ɡændə/|宣传；/ 宗 / 传道总会
+flare|/flεə/|使张开；使闪耀
+stable|/'steibl/|马厩；牛棚 稳定的
+innumerable|/i'nuj:mərəbl/|无数的，数不清的
+justify|/'dʒʌstifai/|证明合法；整理版面 证明 … 是正当的
+foam|/fəum/|泡沫；水沫
+compose|/kəm'pəuz/|使平静；构成
+psychiatrist|/psai'kaiətrist、psi-/|精神病学家，精神病医生
+intellectual|/、intə'lektjuəl、-tʃuəl/|知识分子；凭理智做事者 智力的
+objection|/əb'dʒekʃən、ɔb-/|异议，反对；缺陷，缺点
+costume|/'kɔstju:m、kɔ'stju:m/|服装，装束；戏装，剧装 给穿上服装 costum
+reaction|/ri'ækʃən、ri:-/|反应，感应；反动，复古
+presume|/pri'zju:m、-'zu:m/|假定；推测
+hurricane|/'hʌrikən/|飓风，暴风
+entail|/in'teil/|必需，使承担；/ 律 / 限定继承 限定继承，限
+referee|/、refə'ri:/|裁判员；调解人
+dodge|/dɔdʒ/|躲闪；托词 躲避，避开 躲避，避开
+foremost|/'fɔ:məust/|最先的；最重要的 首先
+stack|/stæk/|堆；堆叠 使堆叠
+circus|/'sə:kəs/|马戏团；马戏
+disguise|/dis'ɡaiz/|假装；掩饰
+stagger|/'stæɡə/|使交错；蹒跚
+recognize|/'rekəɡnaiz/|承认；认出，识别 确认，承认
+embody|/im'bɔdi/|体现，使具体化；具体表达 PS.词根福利 ac-
+previous|/'pri:vjəs/|以前的；早先的
+criminal|/'kriminəl/|罪犯 刑事的；犯罪的
+detach|/di'tætʃ/|分离；派遣
+plague|/pleiɡ/|折磨；使苦恼
+aid|/eid/|援助；帮助
+hierarchy|/'haiə、rɑ:ki/|层级；等级制度 hierarchy: 统治集团 
+radical|/'rædikəl/|基础；激进分子
+essence|/'esəns/|本质，实质；精华
+ego|/'i:ɡəu、'eɡəu/|自我；自负
+conscientious|/、kɔnʃi'enʃəs/|认真的；尽责的
+complain|/kəm'plein/|投诉；发牢骚
+reinforce|/、ri:in'fɔ:s/|加强；加固物
+pumpkin|/'pʌmpkin、'pʌŋ-/|南瓜 pumpkin: 西葫芦 | 番瓜 | 丝
+caption|/'kæpʃən/|标题；字幕
+allowance|/ə'lauəns/|津贴，零用钱；允许
+stalk|/stɔ:k/|茎，秆；梗，柄
+morality|/mə'ræləti、mɔ:-/|道德；品行，美德 morality: 道德 | 
+pastry|/'peistri/|油酥点心；面粉糕饼 pastry: 糕点 | 用
+endow|/in'dau/|赋予；捐赠
+household|/'haushəuld/|家庭；一家人 家庭的
+idiot|/'idiət/|笨蛋，傻瓜；白痴 idiot: 傻蛋 | 白痴 
+acceptance|/ək'septəns/|接受；接纳
+detail|/'di:teil、di'teil/|细节，详情 画详图 详述；选派 detail: 
+narrative|/'nærətiv/|叙述；故事
+rot|/rɔt/|腐烂；腐败
+border|/'bɔ:də/|边境；边界
+spice|/spais/|香料；情趣
+institution|/、insti'tju:ʃən/|制度；建立
+furniture|/'fə:nitʃə/|家具；设备
+grim|/ɡrim/|冷酷的；糟糕的
+muddy|/'mʌdi/|泥泞的；模糊的
+stall|/stɔ:l/|货摊；畜栏
+standpoint|/'stændpɔint/|立场；观点 standpoint: 立场，观点 
+expose|/ik'spəuz/|揭露，揭发；使曝光
+prone|/prəun/|俯卧的；有倾向的，易于的 prone: 倾向于 
+staple|/'steipl/|主要产品；订书钉
+startle|/'stɑ:tl/|惊愕；惊恐 使吓一跳
+assign|/ə'sain/|分配；指派
+relieve|/ri'li:v/|解除，减轻；使不单调乏味
+inclusive|/in'klu:siv/|包括的，包含的 inclusive: 包含的 |
+statement|/'steitmənt/|声明；陈述，叙述
+conversion|/kən'və:ʃən/|转换；变换
+statesman|/'steitsmən/|政治家；国务活动家 statesman: 政治家
+initial|/i'niʃəl/|词首大写字母 最初的；字首的 用姓名的首字母签名
+eloquent|/'eləkwənt/|意味深长的；雄辩的，有口才的
+proof|/pru:f/|证明；证据
+stationary|/'steiʃənəri/|不动的人；驻军 固定的
+predict|/pri'dikt/|作出预言；作预料，作预报 预报，预言
+appease|/ə'pi:z/|使平息；使满足
+resolve|/ri'zɔlv/|坚决；决定要做的事 解决
+status|/'steitəs、'stæ-/|地位；状态
+abnormal|/æb'nɔ:məl/|反常的，不规则的；变态的 abnormal: 异
+stereo|/'steri、əu、'stiə-、'sti:-/|立体声；立体声系统
+contribution|/、kəntri'bju:ʃən/|贡献；捐献
+stereotype|/'steriəutaip、'stiə-/|使用铅版；套用老套，使一成不变 陈腔滥调，老套
+crime|/kraim/|罪行，犯罪；罪恶
+stern|/stə:n/|船尾；末端 严厉的
+census|/'sensəs/|人口普查，人口调查 实施统计调查 census:
+independence|/、indi'pendəns/|独立性，自立性；自主 Independence:
+repay|/ri:'pei、ri-/|回报；报复
+giggle|/'ɡiɡl/|吃吃的笑 咯咯地笑着说 傻笑；咯咯地笑 gigg
+glitter|/'ɡlitə/|闪光；灿烂 闪光
+lieutenant|/lef'tenənt、lu:'t-/|中尉；副官
+evil|/'i:vəl/|罪恶，邪恶；不幸 邪恶的
+prospective|/prəu'spektiv/|预期；展望 未来的
+dismiss|/dis'mis/|解散；解雇
+endurance|/in'djuərəns/|忍耐力；忍耐
+conserve|/kən'sə:v、'kɔnsə:v/|果酱；蜜饯 保存
+expense|/ik'spens/|损失，代价；消费
+preclude|/pri'klu:d/|排除；妨碍
+agreeable|/ə'ɡri:əbl/|令人愉快的；适合的
+sticky|/'stiki/|粘的；粘性的 sticky: 粘的 | 粘 | 
+marsh|/mɑ:ʃ/|沼泽；湿地 沼泽的
+patron|/'peitrən/|赞助人；保护人
+dub|/dʌb/|笨蛋；鼓声 / 电影 / 配音
+community|/kə'mju:niti/|社区；群落
+desire|/di'zaiə/|欲望；要求，心愿
+bamboo|/bæm'bu:/|竹，竹子 竹制的；土著居民的 为 … 装上篾条 
+dazzle|/'dæzl/|耀眼的光；灿烂 使 …… 目眩
+outfit|/'autfit/|机构；用具
+heel|/hi:l/|脚后跟；踵 倾侧 倾侧 heel: 鞋后跟 | 
+romance|/rəu'mæns、'rəumæns、rə'mæns/|传奇；浪漫史
+dispatch|/dis'pætʃ/|派遣；急件 派遣
+flutter|/'flʌtə/|摆动；鼓翼
+rash|/ræʃ/|皮疹；突然大量出现的事物 轻率的
+competitive|/kəm'petitiv/|竞争的；比赛的
+stitch|/stitʃ/|针脚，线迹；一针 缝，缝合 缝，缝合 STITC
+character|/'kærəktə/|性格，品质；特性
+corpse|/kɔ:ps/|尸体 corpse: 尸体 | 僵尸 | 死尸 
+fiction|/'fikʃən/|小说；虚构，编造
+straightforward|/、streit'fɔ:wəd/|简单的；坦率的
+compete|/kəm'pi:t/|竞争；比赛
+bargain|/'bɑ:ɡin/|交易；契约
+external|/ik'stə:nəl/|外部；外观
+aspiration|/、æspə'reiʃən/|渴望；抱负
+drawback|/'drɔ:bæk/|缺点，不利条件；退税 drawback: 缺点 
+cute|/kju:t/|可爱的；漂亮的
+toll|/təul、tɔl/|通行费；代价
+correlate|/'kɔ:rə、leit/|相关物；相关联的人 关联的 使有相互关系
+sip|/sip/|抿；小口喝
+conservation|/、kɔnsə'veiʃən/|保存，保持；保护 conservation: 清
+clasp|/klɑ:sp、klæsp/|扣子，钩子；握手 紧抱
+efficient|/i'fiʃənt/|有效率的；有能力的
+current|/'kʌrənt/|流；趋势
+invert|/in'və:t、'invə:t/|颠倒的事物；倒置物
+segment|/'seɡmənt、seɡ'ment、'seɡment/|段；部分 分割 分割 segment: 线段 |
+religious|/ri'lidʒəs/|修道士；尼姑 宗教的
+extraordinary|/ik'strɔ:dənəri、、ekstrə'ɔ:di-/|非凡的；特别的
+drain|/drein/|排水；下水道，排水管
+confidence|/'kɔnfidəns/|信心；信任
+strain|/strein/|张力；拉紧
+entrepreneur|/、ɔntrəprə'nə:/|企业家；承包人
+strand|/strænd/|海滨；线
+concise|/kən'sais/|简明的，简洁的
+strategy|/'strætidʒi/|战略，策略
+financial|/fai'nænʃəl/|财政的，财务的；金融的
+denounce|/di'nauns/|谴责；告发
+streak|/stri:k/|条纹，线条；倾向 飞跑，疾驶
+preliminary|/pri'liminəri/|初步措施；预赛
+property|/'prɔpəti/|财产；性质，性能
+stream|/stri:m/|溪流；流动
+streamline|/'stri:mlain/|使合理化；使成流线型 流线型
+maneuver|/mə'nu:və/|策略；演习
+alleviate|/ə'li:vieit/|减轻，缓和
+physiological|/、fiziə'lɔdʒikəl/|生理学的，生理的
+facet|/'fæsit/|面；方面
+stride|/straid/|步幅；大步
+distinguish|/dis'tiŋɡwiʃ/|辨别；区分
+apparatus|/、æpə'reitəs/|装置，设备；器官
+rival|/'raivəl/|竞争者；对手 与 … 竞争
+complex|/'kɔmpleks/|复杂的；合成的 复合体
+psychological|/、psaikə'lɔdʒikəl/|心理的；心理学的
+deduce|/di'dju:s/|推论，推断；演绎出
+critic|/'kritik/|批评家，评论家；爱挑剔的人
+bull|/bul/|公牛；看好股市者
+levy|/'levi/|征收；征兵，征税 征收
+avoid|/ə'vɔid/|避免；避开，躲避
+disposition|/、dispə'ziʃən/|性情；倾向
+scheme|/ski:m/|计划；组合
+periodical|/、piəri'ɔdikəl/|定期的；周期的 期刊
+exhaust|/iɡ'zɔ:st/|耗尽；排出
+object|/'ɔbdʒikt、-dʒekt、əb'dʒekt/|宾语；客体
+deadline|/'dedlain/|截止期限，最后期限
+condemn|/kən'dem/|判刑，定罪；谴责
+encounter|/in'kauntə/|遭遇，邂逅；遇到 遭遇，偶然碰见 遭遇
+string|/striŋ/|线，细绳；一串，一行 扎，缚
+eligible|/'elidʒəbl/|合格的，合适的；符合条件的
+engage|/in'ɡeidʒ/|雇佣；吸引，占用
+intellect|/'intəlekt/|智力，理解力；思维逻辑领悟力
+clan|/klæn/|宗族；部落
+expedition|/、ekspi'diʃən/|远征；迅速
+polish|/'pɔliʃ/|磨光，擦亮；上光剂，擦亮剂
+locality|/ləu'kæləti/|位置；地点
+applaud|/ə'plɔ:d/|向 … 喝采；赞同
+discreet|/dis'kri:t/|小心的；谨慎的
+grope|/ɡrəup/|摸索；探索 摸索 摸索
+legal|/'li:ɡəl/|法定的；法律的
+counterpart|/'kauntə、pɑ:t/|副本；配对物
+ascertain|/、æsə'tein/|确定；查明
+descend|/di'send/|下降；下来
+immigrant|/'imiɡrənt/|移民的；迁入的 移民，侨民
+crew|/kru:/|全体人员，全体船员；队，组 一起工作 使当船员
+pose|/pəuz/|摆姿势；装模作样
+pedal|/'pedl/|踩踏板；骑车 踏板
+invaluable|/in'væljuəbl/|无价的；非常贵重的
+audience|/'ɔ:diəns/|观众；听众
+input|/'input/|投入；输入电路 输入
+phase|/feiz/|相；位相
+chronic|/'krɔnik/|慢性的；长期的
+soar|/sɔ:/|高耸；往上飞舞
+elaborate|/i'læbərət、i'læbəreit/|精心制作的；详尽的
+retrospect|/'retrəuspekt/|回顾，追溯 回顾，追溯；回想 回顾
+strive|/straiv/|努力；奋斗
+profound|/prəu'faund/|深厚的；意义深远的
+cathedral|/kə'θi:drəl/|大教堂
+scan|/skæn/|扫描；细看
+stroke|/strəuk/|打击；中风
+authoritative|/ɔ:'θɔritətiv/|有权威的；命令式的
+likelihood|/'laiklihud/|可能性，可能
+commercial|/kə'mə:ʃəl/|商业的；营利的
+promote|/prəu'məut/|促进；提升
+stroll|/strəul/|闲逛；漫步
+originate|/ə'ridʒəneit/|引起；创作 发源
+discern|/di'sə:n、-'zə:n/|识别；领悟，认识 看清楚，辨别
+practicable|/'præktikəbl/|可实行的；可用的
+challenge|/'tʃælindʒ/|挑战；怀疑 向 … 挑战
+stubborn|/'stʌbən/|顽固的；难处理的
+aggressive|/ə'ɡresiv/|好斗的；侵略性的
+beam|/bi:m/|横梁；船宽
+axis|/'æksis/|轴；轴线
+lane|/lein/|小巷；航线
+mercury|/'mə:kjuri/|水银；水银柱
+incline|/in'klain/|倾斜；倾向
+analyze|/'ænəlaiz/|对 … 进行分析，分解
+stumble|/'stʌmbl/|踌躇，蹒跚；失足
+project|/'prɔdʒekt、'prəu、prə'dʒekt/|设计；表达
+feasible|/'fi:zəbl/|可行的；可能的
+definitive|/di'finitiv/|限定词 最后的；限定的
+stump|/stʌmp/|树桩；残余部分
+drill|/dril/|钻子；钻孔机
+solicitor|/sə'lisitə/|律师；法务官
+outrage|/'autreidʒ/|暴行；侮辱
+stun|/stʌn/|打昏；使震惊
+sturdy|/'stə:di/|强健的；坚定的
+escort|/'eskɔ:t、i'skɔ:t/|陪同；护送者
+contend|/kən'tend/|竞争；斗争
+leather|/'leðə/|皮革；皮革制品 用皮革包盖
+commentary|/'kɔməntəri/|评论；评注
+gracious|/'ɡreiʃəs/|亲切的；和蔼的
+consequent|/'kɔnsi、kwənt/|结果 随之发生的；作为结果的
+intimate|/'intimət/|亲密的；私人的
+subjective|/səb'dʒektiv/|主观的；个人的
+plead|/pli:d/|为 ... 辩护；托称
+imperial|/im'piəriəl/|皇帝的；帝国的
+elite|/ei'li:t、i'li:t/|精英；精华
+intricate|/'intrikət/|复杂的；错综的，缠结的
+submarine|/'sʌbməri:n、、sʌbmə'ri:n/|潜水艇；海底生物 水下的
+liability|/、laiə'biləti/|债务；责任
+bureaucracy|/bjuə'rɔkrəsi/|官僚政治；官僚主义
+poetry|/'pəuitri/|诗；诗意，诗情
+highlight|/'hailait/|强调；突出
+slash|/slæʃ/|猛砍；鞭打
+ambition|/æm'biʃən/|野心，雄心；抱负，志向 有 … 野心
+reassure|/、ri:ə'ʃuə/|使 … 安心，使消除疑虑
+abundance|/ə'bʌndəns/|充裕，丰富
+prosperous|/'prɔspərəs/|繁荣的；兴旺的
+submit|/səb'mit/|使服从；呈递
+differentiate|/、difə'renʃieit/|区分，区别 区分，区别
+court|/kɔ:t/|法院；朝廷
+security|/si'kjuəriti/|安全；抵押品
+quiver|/'kwivə/|箭袋；颤抖
+bowel|/'bauəl/|肠；内部
+subordinate|/sə'bɔ:dinət、-neit、sə'bɔ:dineit/|下属，下级；部属，属下 次要的
+junk|/dʒʌŋk/|垃圾，废物；舢板
+consecutive|/kən'sekjutiv/|连续不断的；连贯的
+subscribe|/səb'skraib/|订阅；赞成
+extinct|/ik'stiŋkt/|灭绝的，绝种的；熄灭的 / 古 / 使熄灭
+cork|/kɔ:k/|软木；软木塞，软木制品 用软木塞塞住
+glare|/ɡlεə/|刺眼；耀眼的光
+dictate|/dik'teit、'dikteit/|命令；口述
+credit|/'kredit/|信用，信誉；信任
+dilemma|/di'lemə、、dai-/|困境；进退两难
+prominent|/'prɔminənt/|突出的，显著的；杰出的
+insane|/in'sein/|精神病的；极愚蠢的
+magnitude|/'mæɡnitju:d/|大小；光度
+hostage|/'hɔstidʒ/|人质；抵押品
+exchange|/iks'tʃeindʒ/|交换；兑换
+flank|/flæŋk/|侧面；侧腹
+convene|/kən'vi:n/|召集，集合；传唤 聚集，集合
+affiliate|/ə'filieit、ə'filiit、-eit/|联号；隶属的机构等 接纳
+inertia|/i'nə:ʃiə/|惯性；惰性，迟钝
+appearance|/ə'piərəns/|外貌，外观；出现，露面
+subsequent|/'sʌbsikwənt/|后来的，随后的
+reflect|/ri'flekt/|反射，照出；反省
+slump|/slʌmp/|下降，衰落；倒下 暴跌
+skull|/skʌl/|头盖骨，脑壳
+implication|/、impli'keiʃən/|暗示；牵连，卷入
+diligent|/'dilidʒənt/|勤勉的；用功的，费尽心血的
+cradle|/'kreidl/|摇篮；支船架
+adapt|/ə'dæpt/|改编；使适应 适应
+skip|/skip/|跳绳；遗漏
+erroneous|/i'rəuniəs/|不正确的；错误的
+subsidiary|/səb'sidiəri/|辅助的；附属的 子公司
+benefit|/'benifit/|利益，好处；救济金 有益于，对 … 有益 受益，
+subsidy|/'sʌbsidi/|津贴；补助金
+fabric|/'fæbrik/|织物；构造
+substance|/'sʌbstəns/|物质；实质
+adjust|/ə'dʒʌst/|校准；调整，使 … 适合 调整，校准
+elegant|/'eliɡənt/|高雅的，优雅的；讲究的
+edible|/'edibl/|可食用的 食物；食品
+collaboration|/kə、læbə'reiʃən/|合作；通敌
+abuse|/ə'bju:z、ə'bju:s/|滥用；辱骂
+imply|/im'plai/|暗示；意味
+distinct|/dis'tiŋkt/|清楚的；明显的
+economy|/i'kɔnəmi/|节约；经济
+rim|/rim/|边，边缘；轮辋
+indifferent|/in'difərənt/|漠不关心的；无关紧要的
+appraisal|/ə'preizəl/|评价；估计
+confidential|/、kɔnfi'denʃəl/|机密的；表示信任的
+administration|/əd、mini'streiʃən/|管理；行政
+collapse|/kə'læps/|倒塌；瓦解
+instantaneous|/、instən'teinjəs/|即时的；瞬间的
+commodity|/kə'mɔditi/|日用品；商品，货物
+affection|/ə'fekʃən/|喜爱，感情；影响
+environment|/in'vaiərənmənt/|环境，外界
+complicated|/'kɔmplikeitid/|难懂的，复杂的
+comic|/'kɔmik/|喜剧的；有趣的
+evaluate|/i'væljueit/|评价；估价
+suburb|/'sʌbə:b/|郊区；边缘
+devote|/di'vəut/|奉献；致力于 上一页 下一页
+cautious|/'kɔ:ʃəs/|谨慎的；十分小心的
+successive|/sək'sesiv/|连续的；继承的
+marginal|/'mɑ:dʒinəl/|边缘的；末端的
+clerk|/klɑ:k、klə:k/|职员，办事员；店员
+rein|/rein/|缰绳；驾驭
+ozone|/'əuzəun/|臭氧；新鲜的空气
+decay|/di'kei/|衰退，衰减；腐烂，腐朽 使腐烂，使腐败
+neglect|/ni'ɡlekt/|疏忽，忽视；怠慢 疏忽，忽视
+successor|/sək'sesə/|继承者；后续的事物
+heap|/hi:p/|累积；堆
+application|/、æpli'keiʃən/|应用；申请
+modest|/'mɔdist/|谦虚的，谦逊的；适度的
+residential|/、rezi'denʃəl/|住宅的；与居住有关的
+orchestra|/'ɔ:kistrə、-kes-/|管弦乐队；乐队演奏处
+depict|/di'pikt/|描画；描述
+convention|/kən'venʃən/|大会；协定
+association|/ə、səusi'eiʃən、ə、səuʃi'ei-/|协会，联盟，社团；联合
+contempt|/kən'tempt/|轻视，蔑视；耻辱
+signal|/'siɡnəl/|信号；暗号
+condense|/kən'dens/|浓缩；凝结 使浓缩
+fund|/fʌnd/|资金；基金
+extreme|/ik'stri:m/|极端的；极度的
+latitude|/'lætitju:d/|纬度；界限
+hawk|/hɔ:k/|捕捉；咳出
+illustrate|/'iləstreit/|阐明，举例说明；图解 举例
+mass|/mæs/|大量，众多；群众，民众
+hum|/hʌm/|发低哼声 用哼声表示 嗡嗡声；哼声
+suffice|/sə'fais/|使满足；足够 … 用
+moral|/'mɔrəl、'mɔ:-/|道德的；精神上的
+discard|/dis'kɑ:d、'diskɑ:d/|丢弃；抛弃
+plunge|/plʌndʒ/|投入；跳进 投入
+explicit|/ik'splisit/|清楚的；明确的
+slick|/slik/|光滑的；聪明的
+approve|/ə'pru:v/|批准；赞成
+random|/'rændəm/|任意的；胡乱的
+prolong|/prə'lɔŋ、'lɔ:ŋ/|拖延；延长
+fundamental|/、fʌndə'mentəl/|基本的，根本的 基本原理；基本原则
+quench|/kwentʃ/|结束；熄灭，淬火
+lease|/li:s/|租约；租期
+howl|/haul/|怒吼；咆哮
+sufficient|/sə'fiʃənt/|足够的；充分的
+revenue|/'revənju:、-nu:/|税收，国家的收入；收益
+behave|/bi'heiv/|表现；举止端正
+banquet|/'bæŋkwit/|宴会，盛宴；宴请，款待 宴请，设宴款待 参加宴会
+divine|/di'vain/|神圣的；非凡的
+donate|/dəu'neit、'dəu-/|捐赠；捐献 捐赠
+longevity|/lɔn'dʒevəti/|寿命；长寿，长命
+margin|/'mɑ:dʒin/|边缘；利润，余裕
+immune|/i'mju:n/|免疫的；免于 …… 的，免除的 免疫者
+destructive|/di'strʌktiv/|破坏的；毁灭性的
+climate|/'klaimit/|气候；风气
+impact|/'impækt、im'pækt/|撞击；冲突
+precedent|/pri'si:dənt、'presi-/|先例；前例 在前的
+suite|/swi:t/|组曲；套房
+sulfur|/'sʌlfə/|用硫磺处理 硫磺；硫磺色
+refrain|/、ri:'frein/|制止；避免
+skeptical|/'skeptikəl/|怀疑的；怀疑论的，不可知论的
+defeat|/di'fi:t/|击败，战胜；使 … 失败
+endure|/in'djuə/|忍耐；容忍 忍耐
+outward|/'autwəd/|外面的；向外的
+summit|/'sʌmit/|顶点；最高级会议
+activate|/'æktiveit/|刺激；使活泼
+summon|/'sʌmən/|召唤；召集
+aggravate|/'æɡrəveit/|加重；使恶化
+annoy|/ə'nɔi/|骚扰；打搅
+designate|/'deziɡneit、'deziɡnit、-neit/|标出；指定
+gorgeous|/'ɡɔ:dʒəs/|华丽的，灿烂的；极好的
+reform|/ri'fɔ:m/|改革，改良；改正 改革，革新
+proclaim|/prəu'kleim/|声明；宣告，公布
+preferable|/'prefərəbl/|更好的，更可取的；更合意的
+handicap|/'hændikæp/|障碍；不利条件，不利的因素 妨碍，阻碍
+superficial|/、sju:pə'fiʃəl/|表面的；肤浅的 表面文章
+paperback|/'peipəbæk/|平装本；廉价本 以平装本出版 纸面装订的`;
 
-const RAW_MID = `abolish|/əˈbɒlɪʃ/|废除
-absent|/ˈæbsənt/|缺席的
-absolute|/ˈæbsəluːt/|绝对的
-academic|/ˌækəˈdemɪk/|学术的
-accent|/ˈæksent/|口音
-accessory|/əkˈsesəri/|附件
-acknowledge|/əkˈnɒlɪdʒ/|承认
-acquaintance|/əˈkweɪntəns/|熟人
-acute|/əˈkjuːt/|急性的；敏锐的
-adjacent|/əˈdʒeɪsnt/|相邻的
-adolescent|/ˌædəˈlesnt/|青少年
-advocate|/ˈædvəkeɪt/|提倡
-aesthetic|/iːsˈθetɪk/|审美的
-aggregate|/ˈæɡrɪɡət/|总计
-aggressive|/əˈɡresɪv/|好斗的
-agriculture|/ˈæɡrɪkʌltʃə/|农业
-alien|/ˈeɪliən/|外星人；异乡人
-allocate|/ˈæləkeɪt/|分配
-alter|/ˈɔːltə/|改变
-amateur|/ˈæmətə/|业余爱好者
-ample|/ˈæmpl/|充裕的
-animate|/ˈænɪmeɪt/|使活跃
-annoy|/əˈnɔɪ/|使恼怒
-anonymous|/əˈnɒnɪməs/|匿名的
-antique|ænˈtiːk|古董
-append|/əˈpend/|附加
-appliance|/əˈplaɪəns/|器具
-applicant|/ˈæplɪkənt/|申请人
-appoint|/əˈpɔɪnt/|任命
-arbitrary|/ˈɑːbɪtrəri/|任意的
-architect|/ˈɑːkɪtekt/|建筑师
-archive|/ˈɑːkaɪv/|档案
-arrogant|/ˈærəɡənt/|傲慢的
-articulate|/ɑːˈtɪkjuleɪt/|清晰表达
-artificial|/ˌɑːtɪˈfɪʃl/|人造的
-ascend|/əˈsend/|上升
-aspect|/ˈæspekt/|方面
-aspire|/əˈspaɪə/|渴望
-assemble|/əˈsembl/|集合
-assert|/əˈsɜːt/|断言
-asset|/ˈæset/|资产
-assure|/əˈʃʊə/|保证
-astonish|/əˈstɒnɪʃ/|使惊讶
-astronaut|/ˈæstrənɔːt/|宇航员
-atmosphere|/ˈætməsfɪə/|大气；氛围
-attach|/əˈtætʃ/|附上
-attain|/əˈteɪn/|达到
-auction|/ˈɔːkʃn/|拍卖
-audit|/ˈɔːdɪt/|审计
-authentic|/ɔːˈθentɪk/|真实的
-autonomy|/ɔːˈtɒnəmi/|自治
-avenue|/ˈævənjuː/|大街；途径
-avert|/əˈvɜːt/|避免
-aviation|/ˌeɪviˈeɪʃn/|航空
-bizarre|/bɪˈzɑː/|离奇的
-blaze|/bleɪz/|火焰
-blast|/blɑːst/|爆炸
-bleak|/bliːk/|荒凉的
-blend|/blend/|混合
-blunder|/ˈblʌndə/|大错
-blunt|/blʌnt/|钝的；直率的
-boast|/bəʊst/|吹嘘
-bounce|/baʊns/|弹跳
-brace|/breɪs/|支撑
-breed|/briːd/|品种；繁殖
-brisk|/brɪsk/|轻快的
-brittle|/ˈbrɪtl/|易碎的
-browse|/braʊz/|浏览
-brutal|/ˈbruːtl/|残暴的
-bulk|/bʌlk/|大量
-bureau|/ˈbjʊərəʊ/|局；处
-calendar|/ˈkælɪndə/|日历
-campus|/ˈkæmpəs/|校园
-canal|/kəˈnæl/|运河
-candidate|/ˈkændɪdət/|候选人
-canvas|/ˈkænvəs/|帆布
-canyon|/ˈkænjən/|峡谷
-capsule|/ˈkæpsjuːl/|胶囊
-caption|/ˈkæpʃn/|标题；字幕
-captive|/ˈkæptɪv/|俘虏
-cargo|/ˈkɑːɡəʊ/|货物
-carve|/kɑːv/|雕刻
-casual|/ˈkæʒuəl/|随意的
-catalog|/ˈkætəlɒɡ/|目录
-cater|/ˈkeɪtə/|迎合
-caution|/ˈkɔːʃn/|谨慎
-cemetery|/ˈsemətri/|墓地
-census|/ˈsensəs/|人口普查
-ceremony|/ˈserəməni/|仪式
-certify|/ˈsɜːtɪfaɪ/|证明
-chaos|/ˈkeɪɒs/|混乱
-chronicle|/ˈkrɒnɪkl/|编年史
-circulate|/ˈsɜːkjuleɪt/|流通
-clamp|/klæmp/|夹住
-clarify|/ˈklærɪfaɪ/|澄清
-clash|/klæʃ/|冲突
-clause|/klɔːz/|条款
-cluster|/ˈklʌstə/|群集
-clutch|/klʌtʃ/|抓住
-coarse|/kɔːs/|粗糙的
-coexist|/ˌkəʊɪɡˈzɪst/|共存
-cognitive|/ˈkɒɡnətɪv/|认知的
-coherent|/kəʊˈhɪərənt/|连贯的
-coincide|/ˌkəʊɪnˈsaɪd/|同时发生
-collide|/kəˈlaɪd/|相撞
-commission|/kəˈmɪʃn/|委员会；佣金
-commodity|/kəˈmɒdəti/|商品
-compile|/kəmˈpaɪl/|编纂
-complement|/ˈkɒmplɪment/|补充
-comply|/kəmˈplaɪ/|遵从
-compound|/ˈkɒmpaʊnd/|化合物
-compress|/kəmˈpres/|压缩
-comprise|/kəmˈpraɪz/|包含
-conceal|/kənˈsiːl/|隐藏
-concede|/kənˈsiːd/|让步；承认
-conceive|/kənˈsiːv/|构想
-condense|/kənˈdens/|浓缩
-confess|/kənˈfes/|坦白
-confine|/kənˈfaɪn/|限制
-conform|/kənˈfɔːm/|遵守
-confuse|/kənˈfjuːz/|使困惑
-congestion|/kənˈdʒestʃən/|拥堵
-conquer|/ˈkɒŋkə/|征服
-conscience|/ˈkɒnʃəns/|良心
-consent|/kənˈsent/|同意
-conserve|/kənˈsɜːv/|保护；节约
-justify|/ˈdʒʌstɪfaɪ/|证明…正当
-launch|/lɔːntʃ/|发起
-leisure|/ˈleʒə/|闲暇
-liberal|/ˈlɪbərəl/|自由的
-linger|/ˈlɪŋɡə/|徘徊
-literary|/ˈlɪtərəri/|文学的
-luxury|/ˈlʌkʃəri/|奢侈品
-manipulate|/məˈnɪpjuleɪt/|操纵
-marine|/məˈriːn/|海洋的
-mediate|/ˈmiːdieɪt/|调解
-mighty|/ˈmaɪti/|强大的
-migrate|/maɪˈɡreɪt/|迁徙
-miracle|/ˈmɪrəkl/|奇迹
-modest|/ˈmɒdɪst/|谦虚的
-mortal|/ˈmɔːtl/|凡人；致命的
-motive|/ˈməʊtɪv/|动机
-mystery|/ˈmɪstri/|谜
-naive|/naɪˈiːv/|天真的
-naval|/ˈneɪvl/|海军的
-neutral|/ˈnjuːtrəl/|中立的
-noble|/ˈnəʊbl/|高尚的
-nonsense|/ˈnɒnsns/|胡说
-offset|/ˈɒfset/|抵消
-orient|/ˈɔːrient/|使朝向
-outset|/ˈaʊtset/|开始
-overwhelm|/ˌəʊvəˈwelm/|压倒
-paddle|/ˈpædl/|划桨
-patent|/ˈpeɪtnt/|专利
-patrol|/pəˈtrəʊl/|巡逻
-pave|/peɪv/|铺路
-peer|/pɪə/|同龄人
-pension|/ˈpenʃn/|养老金
-plausible|/ˈplɔːzəbl/|貌似合理的
-pledge|/pledʒ/|保证
-plunge|/plʌndʒ/|跳入；暴跌
-poll|/pəʊl/|民意调查
-porcelain|/ˈpɔːslɪn/|瓷器
-postpone|/pəʊstˈpəʊn/|推迟
-poverty|/ˈpɒvəti/|贫穷
-profound|/prəˈfaʊnd/|深刻的
-provoke|/prəˈvəʊk/|激起
-prudent|/ˈpruːdnt/|谨慎的
-purify|/ˈpjʊərɪfaɪ/|净化
-quarrel|/ˈkwɒrəl/|争吵
-queue|/kjuː/|排队
-radical|/ˈrædɪkl/|激进的
-rational|/ˈræʃənl/|理性的
-rebel|/rɪˈbel/|反叛
-refine|/rɪˈfaɪn/|精炼
-rehearse|/rɪˈhɜːs/|排练
-rejoice|/rɪˈdʒɔɪs/|欣喜
-reluctant|/rɪˈlʌktənt/|不情愿的
-remedy|/ˈremədi/|补救
-resign|/rɪˈzaɪn/|辞职
-resort|/rɪˈzɔːt/|诉诸；度假地
-restrain|/rɪˈstreɪn/|抑制
-retreat|/rɪˈtriːt/|撤退
-ritual|/ˈrɪtʃuəl/|仪式
-roam|/rəʊm/|漫游
-robust|/rəʊˈbʌst/|强健的
-rotate|/rəʊˈteɪt/|旋转
-rural|/ˈrʊrəl/|农村的
-sacrifice|/ˈsækrɪfaɪs/|牺牲
-scandal|/ˈskændl/|丑闻`;
+const RAW_MID = `fascinate|/'fæsineit/|使着迷，使神魂颠倒 入迷
+accustomed|/ə'kʌstəmd/|通常的；独有的
+merit|/'merit/|优点，价值；功绩
+shark|/ʃɑ:k/|鲨鱼；骗子 诈骗 敲诈
+superintendent|/、sju:pərin'tendənt/|负责人；主管
+manuscript|/'mænjuskript/|原稿；手稿 手写的
+orthodox|/'ɔ:θədɔks/|正统的；惯常的
+original|/ə'ridʒənəl/|原物；原作
+misery|/'mizəri/|痛苦，悲惨；不幸
+precious|/'preʃəs/|宝贵的；珍贵的
+regime|/rei'ʒi:m、ri-、ri'dʒi:m/|政权，政体；社会制度
+negotiate|/ni'ɡəuʃieit、-si-/|谈判，商议；越过
+superior|/sju:'piriə、sju:pə-/|上级的；高傲的
+inventory|/'invəntəri、-tɔ:ri/|存货，存货清单；详细目录
+smuggle|/'smʌɡl/|走私；偷运 走私，私运
+superiority|/sju:、piəri'ɔriti、sə-/|优越，优势；优越性
+supersonic|/、sju:pə'sɔnik/|超音速的；超声波的 超声波
+pole|/pəul/|杆；极点
+cape|/keip/|披肩；海角，岬
+additional|/ə'diʃənəl/|附加的，额外的
+latent|/'leitənt/|潜在的；潜伏的
+curb|/kə:b/|抑制；勒马绳
+supervise|/'sju:pəvaiz/|监督，管理；指导 监督，管理
+notorious|/nəu'tɔ:riəs/|声名狼藉的，臭名昭著的
+concern|/kən'sə:n/|涉及，关系到；使担心 关心
+shove|/ʃʌv/|强使；撞
+supplement|/'sʌplimənt、'sʌpləment/|补充，补遗；补充物
+supplementary|/、sʌpli'mentəri/|补充的；追加的 补充者
+brisk|/brisk/|敏锐的，活泼的，轻快的；凛冽的 活跃起来
+planet|/'plænit/|行星
+suppress|/sə'pres/|抑制；镇压
+bang|/bæŋ/|重击；刘海
+bandage|/'bændidʒ/|绷带 用绷带包扎
+supreme|/sju'pri:m、sə-/|最高的；至高的
+surge|/sə:dʒ/|巨涌；大浪
+confirm|/kən'fə:m/|确认；批准
+scrap|/skræp/|残余物；碎片
+radiant|/'reidiənt/|容光焕发的；辐射的
+sacred|/'seikrid/|神圣的；庄严的
+exhibit|/iɡ'zibit/|显示；展览
+fort|/fɔ:t/|堡垒；要塞
+surgeon|/'sə:dʒən/|外科医生
+inspire|/in'spaiə/|鼓舞；激发
+fossil|/'fɔsəl/|化石；僵化的事物
+interim|/'intərim/|临时的，暂时的；中间的
+entitle|/in'taitl/|称做 …；定名为 …
+compromise|/'kɔmprəmaiz/|妥协；危害 妥协
+pitch|/pitʃ/|投掷；倾斜
+eclipse|/i'klips/|形成蚀；使黯然失色 日蚀，月蚀
+dine|/dain/|进餐，用餐 宴请
+perception|/pə'sepʃən/|感觉；知觉
+identification|/ai、dentifi'keiʃən/|鉴定，识别；认同
+exclude|/iks'klu:d/|排除；排斥
+surgery|/'sə:dʒəri/|外科；外科手术
+monster|/'mɔnstə/|怪物；巨人，巨兽
+deteriorate|/di'tiəriəreit/|恶化，变坏 恶化
+outline|/'autlain/|轮廓；大纲
+burden|/'bə:dən/|负担；责任
+fold|/fəuld/|折叠；合拢
+gauge|/ɡeidʒ/|计量器；标准尺寸
+junction|/'dʒʌŋkʃən/|连接，接合；交叉点
+literal|/'litərəl/|逐字的；无夸张的
+racket|/'rækit/|球拍；吵闹，喧闹 过着花天酒地的生活 过着花天酒
+haul|/hɔ:l/|用力拖拉；努力得到的结果
+identify|/ai'dentifai/|识别；确定
+athlete|/'æθli:t/|运动员，体育家；身强力壮的人
+peculiar|/pi'kju:ljə/|特殊的；罕见的
+pessimistic|/、pesi'mistik/|悲观的，厌世的；悲观主义的
+console|/kən'səul/|操纵台；控制台 慰藉
+species|/'spi:ʃi:z、-si:z/|物种；种类 / 生物 / 物种上的
+author|/'ɔ:θə/|作者；作家
+deficiency|/di'fiʃənsi/|缺乏；不足的数额
+radioactive|/、reidiəu'æktiv/|放射性的；有辐射的
+surplus|/'sɝpləs/|剩余； 顺差
+survival|/sə'vaivəl/|幸存，残存；幸存者，残存物
+survive|/sə'vaiv/|比 ... 活得长；幸免于
+definitely|/'definitli/|明确地，肯定地；清楚地，当然
+criticism|/'kriti、sizəm/|批评；苛求
+susceptible|/sə'septəbl/|易受影响的；易感动的
+sue|/sju:、su:/|请求；控告 控告
+peg|/peɡ/|钉；借口
+suspension|/sə'spenʃən/|暂停；悬浮
+dart|/dɑ:t/|镖；标枪
+imperative|/im'perətiv/|必要的，势在必行的；命令的
+breakdown|/'breikdaun/|崩溃；故障
+sanction|/'sæŋ、kʃən/|制裁，处罚；认可
+notable|/'nəutəbl/|值得注意的，显著的；著名的 名人，显要人物
+restraint|/ri'streint/|抑制，克制；约束
+alternative|/ɔ:l'tə:nətiv/|供选择的；选择性的
+fatigue|/fə'ti:ɡ/|疲劳，疲乏；杂役 使疲劳
+impetus|/'impitəs/|动力；促进
+suspicion|/sə'spiʃən/|怀疑；疑心
+manufacture|/、mænju'fæktʃə/|制造；制造业
+opaque|/əu'peik/|不透明的；不传热的
+safeguard|/'seifɡɑ:d/|保护；保卫
+juvenile|/'dʒu:vənail、-nil/|青少年的；幼稚的 青少年
+erect|/i'rekt/|使竖立；建造
+subtle|/'sʌtl/|微妙的；敏感的
+autonomous|/ɔ:'tɔnəməs/|自治的；自主的
+majesty|/'mædʒisti/|威严；雄伟
+budget|/'bʌdʒit/|预算，预算费 安排，预定；把 … 编入预算 编预
+destruction|/di'strʌkʃən/|破坏，毁灭；摧毁
+emotion|/i'məuʃən/|情感；情绪
+reserve|/ri'zə:v/|储备，储存；预备队
+passive|/'pæsiv/|被动的，消极的；被动语态的 被动语态
+grin|/ɡrin/|露齿而笑，咧着嘴笑 露齿笑
+suspicious|/sə'spiʃəs/|可疑的；怀疑的
+elapse|/i'læps/|时间过去；消逝 时间的过去
+innovation|/、inəu'veiʃən/|创新，革新；新方法
+reap|/ri:p/|收割；收获，获得 收割，收获
+preference|/'prefərəns/|偏爱，倾向；优先权
+emphasis|/'emfəsis/|强调；重点
+retain|/ri'tein/|保持；雇
+award|/ə'wɔ:d/|授予；判定 奖品
+bound|/baund/|受约束的；装有封面的
+sequence|/'si:kwəns/|序列；顺序
+medieval|/、medi'i:vəl、、mi:-/|中世纪的；仿中世纪的
+majority|/mə'dʒɔriti/|多数；/ 律 / 成年
+napkin|/'næpkin/|餐巾；餐巾纸
+proximity|/prɔk'simiti/|亲近，接近；邻近
+preside|/pri'zaid/|主持，担任会议主席 管理
+settlement|/'setlmənt/|解决，处理；殖民
+aesthetic|/i:s'θetik/|美的；美学的
+prospect|/'prɔspekt/|前途；预期
+sustain|/sə'stein/|支撑，承担；维持
+nickname|/'nikneim/|绰号；昵称 给 …… 取绰号
+evolution|/、i:və'lu:ʃən、、ev-/|进展；演变
+patriot|/'peitriət/|爱国者
+swamp|/swɔmp、swɔ:mp/|沼泽；湿地 使陷于沼泽
+infinite|/'infinət/|无限的，无穷的；无数的
+adequate|/'ædikwit/|适当的；胜任的
+probability|/、prɔbə'biləti/|机率；可能性
+brand|/brænd/|打烙印于；印 … 商标于
+pursuit|/pə'sju:t/|职业，工作；追赶，追求
+recognition|/、rekəg'niʃən/|承认，认出；赞誉
+resultant|/ri'zʌltənt/|合力；结果
+resident|/'rezidənt/|定居的；居住的
+swap|/swɔp、swɔ:p/|交换；交换之物 以 ... 作交换
+nil|/nil/|无，零
+issue|/'iʃju:、'isju:/|流出；发行物
+leaflet|/'li:flit/|传单；小叶
+coward|/'kauəd/|懦夫，懦弱的人 胆小的，懦怯的
+cozy|/'kəuzi/|舒适的，惬意的
+symbol|/'simbəl/|符号；象征
+periodic|/、piəri'ɔdik/|周期的；定期的
+articulate|/ɑ:'tikjulət、ɑ:'tikjuleit/|清晰地发；明确有力地表达
+nonetheless|/、nʌnðə'les/|尽管如此，但是 尽管如此，但是 nonethel
+deliberate|/di'libərət/|故意的；从容的
+destination|/、desti'neiʃən/|目的地，终点
+enthusiasm|/in'θju:ziæzəm、in'θu:-/|热心，热忱，热情
+substitute|/'sʌbstitju:t、-tu:t/|代替者；代用品 替代 代替
+symmetry|/'simitri/|对称；整齐，匀称
+adjacent|/ə'dʒeisənt/|邻近的，毗连的
+scent|/sent/|气味；痕迹
+sympathetic|/、simpə'θetik/|同情的；赞同的
+chapel|/'tʃæpəl/|礼拜；小礼拜堂，小教堂 非国教的
+intensify|/in'tensifai/|增强，强化；变激烈 使加强，使强化
+colleague|/'kɔli:ɡ/|同事，同僚
+productive|/prəu'dʌktiv/|多产的；富有成效的
+conclude|/kən'klu:d/|结束；推断
+cord|/kɔ:d/|束缚；绳索 用绳子捆绑
+ambitious|/æm'biʃəs/|有雄心的；野心勃勃的
+doubtless|/'dautlis/|无疑地；确定地
+factor|/'fæktə/|因素；因数
+mortal|/'mɔ:təl/|终有一死的；致死的
+momentum|/məu'mentəm/|动力；动量
+substantial|/səb'stænʃəl/|大量的；实质的
+gland|/ɡlænd/|/ 解 / 腺
+agony|/'æɡəni/|极大的痛苦；苦恼
+clone|/kləun/|靠营养生殖而由母体分离繁殖的植物；无性繁殖
+interfere|/、intə'fiə/|干涉；打扰
+denote|/di'nəut/|表示，指示
+register|/'redʒistə/|记录；注册
+perpetual|/pə'petʃuəl、-tju-/|永久的；四季开花的
+shaft|/ʃɑ:ft、ʃæft/|拍杆；轴
+sympathy|/'simpəθi/|同情；赞同
+contemplate|/'kɔntəm、pleit/|沉思；注视
+feast|/fi:st/|款待，宴请；享受 节日
+irritate|/'iriteit/|激怒；刺激，使兴奋 引起恼怒，引起不愉快
+diagnose|/'daiəɡnəuz、、daiəɡ'nəuz/|诊断；断定 判断
+dominate|/'dɔmineit/|支配；控制
+installment|/in'stɔ:lmənt/|分期付款；部分
+response|/ri'spɔns/|响应；反应
+enhance|/in'hɑ:ns、-hæns/|提高；增加
+poisonous|/'pɔizənəs/|有毒的；恶毒的
+implicit|/im'plisit/|暗示的；盲从的
+hound|/haund/|追猎；烦扰
+pore|/pɔ:/|细想；凝视
+alert|/ə'lə:t/|使警觉，使意识到；警告 警惕的，警觉的
+sophisticated|/sə'fistikeitid/|久经世故的；富有经验的
+principal|/'prinsəpəl/|校长；资本
+envisage|/in'vizidʒ/|正视，面对；想像
+emphasize|/'emfəsaiz/|强调，着重
+handbook|/'hændbuk/|手册；指南
+infant|/'infənt/|婴儿；幼儿
+calcium|/'kælsiəm/|钙
+symphony|/'simfəni/|交响乐；谐声，和声
+questionnaire|/、kwestʃə'nεə、、kes-/|问卷；调查表
+protest|/prəu'test、'prəu-/|抗议；断言 抗议
+glide|/ɡlaid/|滑翔；滑行
+erosion|/i'rəuʒən/|侵蚀，腐蚀
+bust|/bʌst/|爆裂；破产
+hysterical|/his'terikəl/|歇斯底里的；异常兴奋的 hysterical: 
+alcohol|/'ælkəhɔl/|酒精，乙醇
+symposium|/sim'pəuziəm/|讨论会，座谈会；专题论文集
+manual|/'mænjuəl/|体力的；手工的 手册，指南
+fury|/'fjuəri/|狂怒；暴怒
+compute|/kəm'pju:t/|计算；估算
+brutal|/'bru:təl/|残忍的；野蛮的，不讲理的
+excess|/ik'ses、'ek-、'ekses、ik's-/|无节制；过度，过量
+olive|/'ɔliv/|橄榄；橄榄色
+syndrome|/'sindrəum、-drəm-/|/ 医 / 综合征；/ 医 / 综合症状
+pirate|/'paiərit/|海盗；盗版
+betray|/bi'trei/|背叛；出卖
+conservative|/kən'sə:vətiv/|保守的 保守派，守旧者
+interpret|/in'tə:prit/|说明；口译 解释
+cliff|/klif/|绝壁；悬崖
+lunar|/'lju:nə/|银的；微亮的
+signify|/'signifai/|表示；意味
+synthesis|/'sinθisis/|综合，合成；综合体
+reunion|/、ri:'ju:njən/|重聚
+constituent|/kən'stitjuənt/|成分；选民
+geology||地质学
+provocative||挑衅的， 煽动的， 刺激的；挑逗的
+tack||平头钉 钉住
+amplify||放大， 增强；扩大
+colonial||殖民地的，殖民的
+tackle||解决，处理
+dizzy||头晕眼花的，眩晕的
+crisp||脆的
+grant||拨款
+hamper||妨碍，阻碍，牵制
+humidity||湿气；湿度
+intervene||干涉
+reign||统治时期
+drainage||排水；下水道
+hemisphere||半球
+amend||修订
+prototype||原型；典型，范例
+electrician||电工，电气技师
+historian||历史学家；编史家
+incredible||难以置信的，惊人的
+acknowledge||承认；告知收到
+fuse||保险丝；导火线
+blunt||钝的；率直的，直言不讳的 使迟钝
+tame||驯服的，顺从的；沉闷的，乏味的 制服， 控制并利
+peak||尖端
+tan||晒成棕褐色 使晒成棕褐色；硝制 棕褐色， 棕黄色
+numerical||数字的，数值的
+rigorous||严格的
+tangle||使缠结，使纠缠
+linen||日用织品；亚麻织品， 亚麻布
+foresee||预见，预知，看穿
+plaster||灰浆，灰泥；石膏
+intelligible||可理解的， 明白易懂的， 清楚的
+culminate||告终
+analogy||相似，类似；比拟
+disrupt||使中断；扰乱
+cater||迎合
+revolutionary||革命的；革新的 革命者
+electrical||电的；电气科学的
+tanker||油船；空中加油飞机
+target||目标 把…作为目标
+capacity||能力；容量
+privilege||特权
+grieve||感到悲痛，伤心 使伤心， 为…而伤心
+crumble||崩溃， 瓦解 弄碎
+provided||假如， 若是
+function||工作， 运行；起作用 功能，职务
+intrigue||耍阴谋，施诡计 激起…的好奇心，迷住 阴谋， 诡
+pastime||消遣， 娱乐
+electron||电子
+alien||陌生的
+specialist||专家
+expenditure||费用，花销
+resort||度假胜地
+integral||必需的，不可缺少的
+alloy||合金 将…铸成合金
+climax||顶点
+tariff||关税， 税率；价目表， 收费表
+initiate||开始，创始；启蒙
+discount||折扣 打折扣卖
+rectangular||长方形的， 矩形的
+linear||线的；长度的
+module||模块；组件
+scorn||轻蔑，鄙视 轻蔑， 鄙视；拒绝， 不屑
+hinder||阻碍
+tease||逗乐，戏弄
+pudding||布丁
+tedious||冗长的
+abortion||流产， 堕胎
+faith||信任， 信心；信仰， 信条
+indicative||指示的
+overturn||推翻
+qualitative||质的；定性的
+ideology||意识形态
+telecommunications||通信， 电信
+mission||使命， 任务；使团
+occur||发生
+attain||达到， 获得；完成
+magnificent||壮丽的， 华丽的；极好的
+adverse||不利的
+stray||走失的动物
+remedy||补救办法，纠正办法；药品，治疗法 补救， 纠正
+potential||潜在的 潜力
+mob||团团围住
+cane||茎；手杖
+inferior||比……差
+temper||韧度；心情，情绪 调和， 使缓和
+criticize||批评， 评论， 非难
+stimulus||刺激
+grease||动物脂，脂肪
+temperament||气质， 性格
+bypass||旁通管 绕过
+arrest||逮捕，拘留；停止，阻止
+consolidate||巩固；合并
+assert||主张，断言
+henceforth||今后，从今以后
+remote||遥远的， 偏僻的；关系疏远的
+similar||相似的， 类似的
+allege||断言， 宣称， 硬说
+recede||退， 退去， 渐渐远去；向后倾斜， 缩进
+arena||表演场地， 竞技场；活动场所
+cordial||热情友好的， 热诚的
+groan||呻吟，抱怨；发出呻吟般的声音 呻吟， 抱怨
+decisive||决定性的
+tempo||速度；节奏， 行进速度
+coincide||相巧合；相符合
+disregard||不管，不顾 忽视
+belly||肚子， 腹部
+machinery||机器， 机械
+shuttle||航天飞机
+counter||相反地 相反的
+intelligent||聪明的
+tempt||引诱，诱惑，劝诱
+paralyze||瘫痪，麻痹
+companion||同伴， 共事者；伴侣
+tenant||房客， 佃户
+immerse||沉浸；给…施洗礼
+hover||徘徊；傍徨
+lace||系带，用带子束紧
+shabby||破旧的；褴褛的
+extinguish||熄灭；使消亡
+batch||一批， 一组， 一群；一批生产量
+sociology||社会学
+purify||提纯，精炼
+dim||暗淡的；愚蠢的
+blur||变模糊 模糊，模糊的东西
+inflict||把…强加给；使…遭受， 使…承担
+pistol||手枪
+mansion||大厦，大楼；宅第
+religion||宗教
+boycott||联合抵制 抵制行动，受抵制时期
+alter||改变， 变更， 变动
+heir||继承人
+certify||保证，证明
+sculpture||雕塑
+score||得分，比数，成绩；二十 分， 给…打分
+overhear||偶然听到；偷听
+tendency||趋向， 趋势， 倾向
+recall||回忆起，想起
+flush||脸红；一阵强烈情感
+sensation||感觉，知觉；轰动
+conscious||意识到的， 自觉的；神志清醒的
+circulation||发行量
+dolphin||海豚
+missionary||传教士
+slogan||标语， 口号；广告语
+reveal||揭露
+bump||颠簸
+attack||n&攻击， 进攻；突然发作
+exaggerate||夸张
+grave||严重的
+ethnic||种族的
+fraud||欺诈， 诈骗；骗子
+incur||引起，导致
+impart||传授，教授
+refuge||庇护所， 避难处；庇护
+scrape||刮，擦；勉强过日子 刮， 擦
+caution||小心 告诫，警告
+demand||要求，需要；询问 要求， 需要
+apartment||公寓
+inevitable||不可避免的
+recovery||恢复， 痊愈；追回， 寻回， 收复
+tentative||试探的， 试验的
+complement||补充
+frantic||疯狂的
+divert||使转向；转移注意力
+spiral||螺旋的，盘旋的
+terminate||停止，终止
+render||给予
+eagle||鹰
+encourage||鼓励
+conspicuous||显著的
+prose||散文
+pretext||借口， 托辞
+artillery||火炮， 大炮；炮兵
+dwell||居住；凝思，细想
+parameter||参数；参量
+scramble||爬行，攀登 爬行，攀登
+imaginary||想象中的， 假想的
+Thanksgiving||感恩节
+relief||轻松， 宽慰；缓解， 减轻， 解除
+champion||支持，拥护
+allocate||分配；分派， 把…拨给
+compulsory||强迫的，义务的
+flask||瓶
+expertise||专业知识
+terrace||平台，阳台，露台
+loyalty||忠诚， 忠心
+depress||使沮丧， 使不景气；按下
+sieve||筛子，漏勺 筛， 滤
+label||标签，标记，符号 贴标签于；把…称为
+recur||再发生， 重现
+capable||有能力的
+mediate||调解，斡旋 经调解解决；经斡旋促成
+ammunition||弹药， 军火
+critical||批评的；关键的
+massive||粗大的；大而重的
+decree||法令，政令
+abandon||离弃， 丢弃；遗弃
+cucumber||黄瓜
+terrain||地形， 地势
+robust||强健的
+saturate||使湿透， 浸透；使充满， 使饱和
+scatter||撒， 散播；使散开， 驱散
+defect||缺点
+convict||证明……有罪
+ingredient||配料，成分
+retort||反击；反驳
+brief||简短的，短暂的 向…介绍基本情况，做…的提要 概
+pasture||牧场
+terrific||极妙的；极大的
+purchase||购买
+mobilize||动员，动员起来
+assassination||刺杀， 暗杀
+monitor||班长；监视器，检测器
+economical||节约的；经济学的
+detect||发现
+mutual||相互的；共同的
+preach||说教，布道；鼓吹
+territory||领域，领土
+insight||洞察力；洞悉，见识
+desirable||吸引人的， 可取的
+instrumental||器乐的；有帮助的
+testify||作证；证明，检验
+gamble||赌博 冒…的险
+concept||概念， 观念；设想
+alarm||惊恐，忧虑，警报 使惊恐， 使担心
+forge||伪造；锻造
+testimony||证词
+certainty||确实性，确信，确实
+detain||扣押，拘留；耽搁
+fantastic||空想的；奇异的
+texture||质地
+acquaintance||熟人
+migrant||移居者， 移民；候鸟， 迁移动物
+mingle||使混合，混合起来
+theft||盗窃，偷窃
+mutter||n&轻声低语；小声抱怨
+impatient||不耐烦的， 急躁的；热切的， 急切的
+dissipate||驱散；消散
+profession||职业；公开表示
+elementary||基本的， 初级的
+fertilizer||肥料
+aggregate||总计的， 合计的 总数，合计 总计达， 合计；使
+eliminate||消除
+confident||确信的， 肯定的；自信的
+rank||排列；分级
+obscene||淫秽的， 下流的；可憎的， 可恶的
+criterion||标准，准则，尺度
+queer||奇怪的， 异常的；不舒服的， 眩晕的
+liberal||心胸宽大的， 慷慨的；自由的， 自由主义的
+theme||题目；主题
+thereafter||此后，以后
+mistress||情妇，情人
+promising||有希望的， 有前途的
+therefore||因此， 所以
+parasite||寄生生物；寄生虫
+consequence||重要，重大意义
+famine||饥荒；严重的缺乏
+militant||激进的；好斗的 激进分子， 斗士
+dilute||稀释，冲淡
+slaughter||屠杀；屠宰 屠杀
+limitation||限制， 限度；局限
+arc||弧，弓形物；弧光
+recycle||回收利用
+conference||会议， 讨论会；讨论， 商谈
+consequently||因此， 因而， 所以
+graduate||研究生的 毕业 毕业生；研究生
+solo||独唱，独奏；独唱曲
+thermal||热的；温热的
+inaugurate||使就职；开始
+communicate||通讯， 交际， 交流；连接， 相通
+diverse||各种各样的
+drought||干旱
+thesis||论文；论题，论点
+optimism||乐观
+flaw||缺点，瑕疵
+thigh||股，大腿
+smash||打碎，打破，粉碎
+thorn||刺， 荆棘；带刺小灌木
+brood||沉思，郁闭地沉思
+outbreak||爆发
+compensate||弥补
+excursion||远足，短途旅行
+dedicate||奉献；献身
+confront||使面对；使对证
+threaten||威胁
+terrify||使恐怖，使惊吓
+chunk||厚片， 大块；相当大的部分
+assistance||协助， 援助
+prevail||流行，普遍
+threshold||门槛
+galaxy||星系；银河系， 银河
+shutter||百叶窗；快门
+refresh||振作精神， 恢复活力
+invariably||不变地，永恒地
+attitude||态度， 看法；姿势
+hazard||危险
+band||乐队；群，伙
+coarse||粗的， 粗糙的；粗劣的
+justification||正当的理由， 借口
+frequency||频繁，屡次；频率
+entertainment||招待，招待会
+admit||承认 承认，供认；准许…进入
+command||n&命令， 指挥；控制
+thrill||激动
+endeavor||努力，尽力 努力，尝试
+thrive||繁荣，兴旺
+shield||防护物，护罩；盾 保护， 防护
+invisible||看不见的， 无形的
+interact||互动
+marshal||元帅；陆军元帅
+throne||王位
+guardian||监护人；守卫者， 保护者
+meadow||草地
+provoke||激怒
+tick||发出滴答声 记号，勾号；滴答声 给…标记号
+tickle||挠，胳肢；逗乐
+tile||瓷砖；贴砖
+indefinite||无限期的
+restore||恢复， 使恢复；修复， 整修
+apology||道歉， 认错， 谢罪
+predominant||占优势的；主要的
+attract||吸引， 引起…注意
+conduct||进行，实行
+tilt||倾斜
+clue||线索
+aspect||方面
+beforehand||预先；提前地
+slum||贫民窟
+knit||编结， 编织；愈合 编结，编织
+timely||及时的；适时的
+evidence||根据， 证据；证人
+curse||诅咒，咒骂，天谴 祸害， 祸根；咒骂， 诅咒， 
+devise||设计， 发明
+invest||投资， 投入；授予
+evoke||唤起， 引起， 使人想起
+maximum||最大的；最高的
+performance||演出；履行， 执行， 完成
+deny||否认
+modify||改变
+remnant||残留部分
+generate||产生
+perish||死亡
+dismay||惊慌，沮丧，灰心
+atmosphere||气氛；大气
+settle||安排， 安放；调停
+timid||羞怯的， 胆小的
+ritual||仪式
+revive||复兴；复苏
+persistent||持续的；坚持不懈的
+locomotive||运动的；机动
+arrange||安排， 准备；整理
+tissue||组织；薄绢， 薄纸， 手巾纸
+cardinal||最重要的；基本的 红衣主教
+gaze||n&凝视， 盯， 注视
+blush||脸红，害臊 脸红
+token||辅币；象征
+novelty||新颖；新奇的事物
+profitable||有利可图的，有利益的
+jerk||猛地一拉，急拉
+hypothesis||假设，假说
+limb||肢；手臂
+discipline||训练，管教
+magistrate||地方法官
+burial||埋葬
+oxygen||氧， 氧气
+simultaneous||同步的
+attach||缚， 系， 贴， 附加；使依恋， 使喜爱
+tolerant||容忍的；有耐力的`;
 
 const STORE_KEY = 'cet6_boss_mvp_v2';
 
