@@ -3061,6 +3061,42 @@ function setScreen(name){
   $('gameScreen').classList.toggle('hidden',name!=='game');
   $('resultScreen').classList.toggle('hidden',name!=='result');
   $('hud').classList.toggle('hidden',name==='start');
+  saveRun();
+}
+
+/* ---------- 游戏进度自动保存（防预览面板/浏览器刷新打断） ---------- */
+const RUN_KEY='cet6_boss_run_v1';
+function saveRun(){
+  // 只存可序列化的进度；刷新后恢复，关标签页自动清除
+  if(S.screen==='start'){ try{sessionStorage.removeItem(RUN_KEY);}catch(e){} return; }
+  try{
+    sessionStorage.setItem(RUN_KEY, JSON.stringify({
+      screen:S.screen, difficulty:S.difficulty, groupSize:S.groupSize,
+      queue:S.queue, index:S.index, results:S.results,
+      combo:S.combo, coins:S.coins
+    }));
+  }catch(e){}
+}
+function loadRun(){
+  try{
+    const raw=sessionStorage.getItem(RUN_KEY); if(!raw) return null;
+    const r=JSON.parse(raw);
+    if(!r || !Array.isArray(r.queue) || !r.queue.length) return null;
+    if(r.screen!=='game' && r.screen!=='result') return null;
+    return r;
+  }catch(e){ return null; }
+}
+function clearRun(){ try{sessionStorage.removeItem(RUN_KEY);}catch(e){} }
+function restoreRun(){
+  const r=loadRun(); if(!r) return false;
+  S.difficulty=CONFIG.difficulties[r.difficulty]?r.difficulty:'normal';
+  S.groupSize=r.groupSize||3;
+  S.queue=r.queue; S.index=r.index||0; S.results=r.results||[];
+  S.combo=r.combo||0; S.coins=r.coins||0;
+  clearInterval(S.resultTimer); cancelTimer();
+  if(r.screen==='result'){ showResult(); }
+  else{ setScreen('game'); updateHUD(); renderRound(); }
+  return true;
 }
 function updateHUD(){
   $('comboVal').textContent=S.combo;
@@ -3142,6 +3178,7 @@ function nextGroup(){
 function renderRound(){
   const w=S.queue[S.index]; if(!w) return nextGroup();
   S.current=w; S.locked=false; S.currentHint=false;
+  saveRun();
   const diff=CONFIG.difficulties[S.difficulty];
   const stage=$('stage'), bossWrap=$('bossWrap');
   stage.classList.remove('danger','speed','shake');
@@ -3351,6 +3388,7 @@ function chooseAnswer(index){
   }
   btnsDisable(); updateHUD();
   S.results.push({word:w.word,meaning:w.meaning,ok:correct,gain});
+  saveRun();
   setTimeout(advance,correct?1550:1750);
 }
 function handleTimeout(){
@@ -3369,6 +3407,7 @@ function handleTimeout(){
   Sound.play('timeout');
   updateHUD();
   S.results.push({word:w.word,meaning:w.meaning,ok:false,gain:0});
+  saveRun();
   setTimeout(advance,1750);
 }
 function btnsDisable(){ $('options').querySelectorAll('.opt').forEach(b=>b.disabled=true); }
@@ -3904,7 +3943,7 @@ $('bookBtn').onclick=openBook;
 $('bookClose').onclick=closeBook;
 $('hintBtn').onclick=()=>toggleHint();
 $('nextBtn').onclick=()=>{ clearInterval(S.resultTimer); nextGroup(); };
-$('quitBtn').onclick=()=>{ clearInterval(S.resultTimer); cancelTimer(); setScreen('start'); renderDifficulties(); renderFreqOpts(); renderReviewOpt(); };
+$('quitBtn').onclick=()=>{ clearInterval(S.resultTimer); cancelTimer(); clearRun(); setScreen('start'); renderDifficulties(); renderFreqOpts(); renderReviewOpt(); };
 $('muteBtn').onclick=()=>{
   save.settings.muted=!save.settings.muted; persist();
   $('muteBtn').textContent=save.settings.muted?'🔇 静音':'🔊 音效';
@@ -3928,6 +3967,8 @@ $('muteBtn').textContent=save.settings.muted?'🔇 静音':'🔊 音效';
 renderDifficulties();
 renderFreqOpts();
 renderReviewOpt();
+// 若因预览面板/浏览器刷新中断，自动恢复到刚才的游戏进度
+if(!restoreRun()) setScreen('start');
 </script>
 </body>
 </html>
