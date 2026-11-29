@@ -255,6 +255,7 @@ h1 small{display:block;font-size:.42em;color:#fff;-webkit-text-stroke:1.5px var(
 .fb-gain{color:#0a8f7a;font-size:19px;margin-top:8px}
 .fb-skill{color:#a06bff;font-size:14px;font-weight:800;margin-top:6px}
 .fb-unlock{color:#d8185b;font-size:13px;font-weight:800;margin-top:5px;background:#fff2c4;border:2px dashed #d8185b;border-radius:999px;padding:3px 12px;display:inline-block}
+.fb-review{color:#3a2f7a;font-size:13px;font-weight:700;margin-top:5px}
 
 .skill-fx{
   position:fixed;z-index:70;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden;
@@ -3275,7 +3276,7 @@ function startTimer(){
 }
 
 /* ---------- 反馈特效 ---------- */
-function showFeedback(kind,word,gain,skillText,fresh){
+function showFeedback(kind,word,gain,skillText,fresh,reviewText){
   const onom = kind==='correct' ? pick(['ドカン！','バキィ！','轰！','ZAP！']) : kind==='wrong' ? 'ボロボロ…' : 'ズズズ…';
   let html='<div class="fb-onomatopoeia">'+onom+'</div>';
   if(kind==='correct') html+='<div class="fb-title">正确！连击 ×'+S.combo+'</div>';
@@ -3286,6 +3287,7 @@ function showFeedback(kind,word,gain,skillText,fresh){
   if(gain) html+='<div class="fb-gain">+'+gain+' 金币'+(S.difficulty==='crazy'?'（疯狂翻倍）':'')+'</div>';
   if(skillText) html+='<div class="fb-skill">⚡ '+skillText+'</div>';
   if(fresh) html+='<div class="fb-unlock">📖 '+word.word+' 已加入词汇书</div>';
+  if(reviewText) html+='<div class="fb-review">🧠 '+reviewText+'</div>';
   $('feedbackCard').innerHTML=html;
   $('feedback').classList.remove('hidden');
   setTimeout(()=>$('feedback').classList.add('hidden'),850);
@@ -3389,9 +3391,8 @@ function chooseAnswer(index){
     const skillText=skills.map(c=>c.key.toUpperCase()+' '+c.info.cn).join(' + ');
     const bossWrap=$('bossWrap'); bossWrap.classList.remove('taunting'); bossWrap.classList.add('hit');
     $('stage').classList.add('speed'); flash(); shake(); burst(['#ffe14d','#ff3d81','#4de2ff','#9dff5a'],26);
-    showFeedback('correct',w,gain,skillText,fresh);
-    if(r && r.stage<EB_GRADUATED) setTimeout(()=>showToast('🧠 '+w.word+' 下次复习：'+EBINGHAUS[r.stage].label),300);
-    else if(r && r.stage>=EB_GRADUATED) setTimeout(()=>showToast('🎓 '+w.word+' 已完成全部复习，毕业！'),300);
+    const reviewMsg = r ? (r.stage>=EB_GRADUATED ? '已完成全部复习，毕业！' : w.word+' 下次复习：'+EBINGHAUS[r.stage].label) : '';
+    showFeedback('correct',w,gain,skillText,fresh,reviewMsg);
     Sound.play('correct'); Sound.play('coin');
     if(skills.length) skills.forEach(c=>Sound.play(c.info.sound));
     // 只保留一次庆祝：技能信息并入反馈卡，不再弹出第二次全屏技能动画。
@@ -3402,8 +3403,7 @@ function chooseAnswer(index){
     const btns=$('options').querySelectorAll('.opt');
     btns[index].classList.add('wrong');
     btns[S.options.indexOf(w.meaning)].classList.add('correct');
-    showFeedback('wrong',w,0); Sound.play('wrong'); Sound.play('taunt');
-    setTimeout(()=>showToast('🧠 '+w.word+' 将重新进入复习队列'),300);
+    showFeedback('wrong',w,0,'','',w.word+' 将重新进入复习队列'); Sound.play('wrong'); Sound.play('taunt');
   }
   btnsDisable(); updateHUD();
   S.results.push({word:w.word,meaning:w.meaning,ok:correct,gain});
